@@ -10,7 +10,9 @@ if (session_status() === PHP_SESSION_NONE) {
 
 const SITE_NAME   = 'NEZDOBA';
 const SITE_TAGLINE = 'Riadená výstavba';
-const SITE_URL    = 'https://nezdoba.sk';
+// Adresa webu sa berie z aktuálnej domény (nezdoba.sk, testovacia subdoména…), aby OG obrázok a kanonické adresy mierili vždy na správne miesto.
+$__host = strtolower(preg_replace('/[^a-z0-9.:-]/i', '', (string)($_SERVER['HTTP_HOST'] ?? 'nezdoba.sk')));
+define('SITE_URL', (preg_match('/^(localhost|127\.|.*\.test$)/', $__host) ? 'http://' : 'https://') . $__host);
 
 // Kontakty – DOPLŇTE reálne údaje (telefón je zatiaľ prázdny, aby sa nezobrazoval vymyslený).
 $CONTACT = [
