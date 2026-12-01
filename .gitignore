@@ -1,0 +1,16 @@
+# logy a dáta z formulárov (osobné údaje – nikdy do gitu)
+data/dopyty.log
+data/odbery.log
+data/*.log
+
+# duplicitné videá nahraté v koreni (používajú sa kópie v assets/video/)
+/nezdoba_video_1_web.mp4
+/nezdoba_video_2_web.mp4
+/zamkova-dlazba.mp4
+
+# systém / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.map

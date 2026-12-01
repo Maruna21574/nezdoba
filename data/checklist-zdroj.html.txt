@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sk"><head><meta charset="utf-8"><title>Checklist pred začiatkom stavby – NEZDOBA</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #202629; font-size: 10.4pt; line-height: 1.38; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; padding: 0 }
+.page:last-child { page-break-after: auto }
+.top { background: #202629; color: #fff; padding: 14mm 16mm 11mm; position: relative; overflow: hidden }
+.top::after { content: ""; position: absolute; right: -30mm; top: -40mm; width: 110mm; height: 110mm; border-radius: 50%; background: radial-gradient(circle, rgba(239,107,53,.55), transparent 65%) }
+.top img { height: 20mm; background: #fff; border-radius: 3mm; padding: 1.5mm 3mm; position: relative; z-index: 1 }
+.top h1 { margin: 7mm 0 2mm; font-size: 25pt; line-height: 1.1; letter-spacing: -.5px; position: relative; z-index: 1 }
+.top h1 em { font-style: normal; color: #ef6b35 }
+.top p { margin: 0; color: #c7cfd1; font-size: 10.5pt; max-width: 130mm; position: relative; z-index: 1 }
+.body { padding: 8mm 16mm 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm; align-items: start }
+.sec { break-inside: avoid; margin-bottom: 5.5mm }
+.sec h2 { display: flex; align-items: center; gap: 2.5mm; margin: 0 0 2.2mm; font-size: 11.6pt; padding-bottom: 1.5mm; border-bottom: 1.5px solid #ef6b35 }
+.sec h2 span { display: inline-grid; place-items: center; width: 6.2mm; height: 6.2mm; border-radius: 50%; background: #ef6b35; color: #fff; font-size: 8.5pt; font-weight: 800 }
+.sec ul { list-style: none; margin: 0; padding: 0 }
+.sec li { position: relative; padding: 1.1mm 0 1.1mm 7mm }
+.sec li::before { content: ""; position: absolute; left: 0; top: 1.6mm; width: 4.2mm; height: 4.2mm; border: 1.4px solid #202629; border-radius: 1.2mm }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 7mm 16mm; background: #f4f3ef; display: flex; justify-content: space-between; gap: 10mm; font-size: 8.6pt; color: #4a5357 }
+.foot strong { color: #202629 }
+.cta { margin: 0 16mm; padding: 6mm 7mm; border-radius: 4mm; background: linear-gradient(135deg, #ef6b35, #ff8a50); color: #fff; font-size: 11pt }
+.cta b { display: block; font-size: 13pt; margin-bottom: 1mm }
+.note { font-size: 8.4pt; color: #6a7478; margin: 5mm 16mm 0 }
+</style></head>
+<body>
+<div class="page">
+  <div class="top">
+    <img src="file:///c:/laragon/www/nezdoba/assets/img/nezdoba-logo.png" alt="">
+    <h1>Checklist: 40 vecí, ktoré treba <em>skontrolovať pred stavbou</em></h1>
+    <p>Od pozemku cez povolenia a rozpočet až po odovzdanie. Vytlačte si ho a odškrtávajte.</p>
+  </div>
+  <div class="body"><div><div class="sec"><h2><span>1</span>Pozemok a siete</h2><ul>
+      <li>Overený list vlastníctva a záväzky na pozemku</li>
+      <li>Zistený územný plán a regulatívy (zastavanosť, výška, odstupy)</li>
+      <li>Zabezpečený prístup k pozemku</li>
+      <li>Známe podmienky pripojenia sietí (elektrina, voda, kanalizácia, plyn)</li>
+      <li>Spočítané náklady na prípojky</li>
+      <li>Hotové geodetické zameranie, zvážený geologický prieskum</li>
+      <li>Overené ochranné pásma a riziká (záplavy, zosuvy)</li></ul></div>
+<div class="sec"><h2><span>2</span>Projekt a povolenia</h2><ul>
+      <li>Projekt pre stavebné povolenie</li>
+      <li>Vykonávací projekt dostatočne podrobný na oceňovanie</li>
+      <li>Stavebné povolenie / ohlásenie vybavené a právoplatné</li>
+      <li>Vyjadrenia správcov sietí a dotknutých orgánov</li>
+      <li>Určený stavbyvedúci a stavebný dozor podľa platnej legislatívy</li>
+      <li>Zmeny v projekte dohodnuté pred začiatkom prác</li></ul></div></div><div><div class="sec"><h2><span>3</span>Rozpočet a financovanie</h2><ul>
+      <li>Rozpočet vrátane vedľajších nákladov</li>
+      <li>Rezerva na nepredvídané výdavky</li>
+      <li>Zabezpečené financovanie a plán platieb</li>
+      <li>Poistenie stavby</li>
+      <li>Prehľad platieb: kto, kedy, koľko</li>
+      <li>Zohľadnené zariadenie a úprava okolia</li></ul></div>
+<div class="sec"><h2><span>4</span>Dodávatelia a zmluvy</h2><ul>
+      <li>Viac ponúk porovnaných podľa rozsahu, nielen ceny</li>
+      <li>Overené referencie dodávateľov</li>
+      <li>Zmluva s jasným rozsahom prác</li>
+      <li>Dohodnuté termíny a podmienky ich nedodržania</li>
+      <li>Platobný kalendár viazaný na hotové etapy</li>
+      <li>Zodpovednosť za vady a záruky</li>
+      <li>Overené oprávnenia a poistenie dodávateľa</li></ul></div></div></div>
+  <div class="foot"><span><strong>NEZDOBA – Riadená výstavba</strong><br>Od predstavy až po realizáciu.</span><span>strana 1 / 2</span></div>
+</div>
+
+<div class="page">
+  <div class="top" style="padding-bottom:9mm">
+    <h1 style="margin-top:0">Príprava, priebeh a <em>odovzdanie</em></h1>
+    <p>Plán, kontrola počas stavby a bezproblémové odovzdanie.</p>
+  </div>
+  <div class="body"><div><div class="sec"><h2><span>5</span>Harmonogram a príprava</h2><ul>
+      <li>Poradie etáp a profesií</li>
+      <li>Určené závislosti a kritické práce</li>
+      <li>Rezerva na počasie a technologické prestávky</li>
+      <li>Materiál s dlhou dodacou lehotou objednaný vopred</li>
+      <li>Voda, elektrina a skladovanie na stavbe</li>
+      <li>Určená osoba, ktorá drží prehľad a komunikáciu</li></ul></div></div><div><div class="sec"><h2><span>6</span>Počas stavby</h2><ul>
+      <li>Pravidelné obhliadky stavby</li>
+      <li>Fotodokumentácia každej etapy</li>
+      <li>Kontrola prác oproti projektu</li>
+      <li>Písomný záznam každej zmeny a jej ceny</li>
+      <li>Preberanie hotových etáp pred platbou</li></ul></div>
+<div class="sec"><h2><span>7</span>Odovzdanie</h2><ul>
+      <li>Revízie a skúšky podľa typu stavby</li>
+      <li>Dokumentácia skutočného vyhotovenia a záručné listy</li>
+      <li>Záverečný prehľad nákladov, kolaudácia / užívanie podľa platnej legislatívy</li></ul></div></div></div>
+  <div class="cta"><b>Nie ste si istí, koľko z toho máte pripravené?</b>Dohodnite si nezáväznú konzultáciu (0 €). Prejdeme váš zámer, poskladáme harmonogram a povieme vám, ako by mohla spolupráca vyzerať.<br><br><b style="margin:0">nezdoba.sk · info@nezdoba.sk</b></div>
+  <p class="note">Tento zoznam je všeobecná pomôcka pre stavebníkov a nenahrádza odborné ani právne poradenstvo. Konkrétne povinnosti sa líšia podľa typu stavby a platnej legislatívy – overte ich u príslušného stavebného úradu a autorizovaných osôb. NEZDOBA zabezpečuje riadenie procesu výstavby, nie výkon odborných činností vyhradených autorizovaným osobám alebo zákonnému stavebnému dozoru.</p>
+  <div class="foot"><span><strong>NERION GROUP s. r. o.</strong> · IČO 56225890 · Martin</span><span>strana 2 / 2</span></div>
+</div>
+</body></html>

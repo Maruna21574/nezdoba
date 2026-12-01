@@ -1,0 +1,100 @@
+@use 'variables' as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: $header-h + 10px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: $font; font-size: 17px; line-height: 1.65; color: $ink; background: $white;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  &.nav-open { overflow: hidden; }
+}
+img, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, h4, p, figure, blockquote, dl { margin: 0; }
+h1, h2, h3, h4 { font-family: $font-head; line-height: 1.12; letter-spacing: -.02em; font-weight: 700; }
+h1 { font-size: clamp(2.3rem, 5.6vw, 4.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+h3 { font-size: 1.25rem; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid $orange; outline-offset: 3px; border-radius: 4px; }
+
+.skip { position: absolute; left: -999px; top: 8px; background: $ink; color: #fff; padding: 10px 16px; z-index: 999; border-radius: 8px;
+  &:focus { left: 8px; } }
+.ico { width: 1.15em; height: 1.15em; flex: none; }
+.container { width: min(100% - 40px, $container); margin-inline: auto; }
+.container--narrow { width: min(100% - 40px, 860px); }
+.lead { font-size: clamp(1.05rem, 1.6vw, 1.22rem); color: $muted; max-width: 62ch; }
+
+.eyebrow { display: inline-block; font-weight: 800; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: $orange; margin-bottom: 14px;
+  &--light { color: #ffb08f; } }
+
+.section { padding: clamp(64px, 9vw, 120px) 0;
+  &--paper { background: $paper; }
+  &--dark { background: $ink; color: #fff; .lead { color: #aeb7ba; } h2, h3 { color: #fff; } } }
+.section-head { margin-bottom: clamp(32px, 5vw, 56px); max-width: 760px;
+  &.is-center { margin-inline: auto; text-align: center; .lead { margin-inline: auto; } }
+  h2 { margin-bottom: 14px; } }
+
+/* Tlačidlá */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: .98rem;
+  border: 2px solid transparent; cursor: pointer; transition: transform .2s, background .2s, color .2s, box-shadow .2s, border-color .2s; white-space: nowrap;
+  &:hover { transform: translateY(-2px); }
+  &--lg { padding: 16px 30px; font-size: 1.04rem; }
+  &--block { width: 100%; }
+  &--primary { background: $orange; color: #fff; box-shadow: 0 10px 24px -10px rgba($orange, .8); &:hover { background: $orange-d; } }
+  &--dark { background: $ink; color: #fff; &:hover { background: #000; } }
+  &--light { background: #fff; color: $ink; &:hover { background: $paper; } }
+  &--ghost-light { border-color: rgba(255, 255, 255, .45); color: #fff; &:hover { background: rgba(255, 255, 255, .12); border-color: #fff; } } }
+.link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: $orange; transition: gap .2s; &:hover { gap: 14px; } }
+
+/* Hlavička – priehľadná nad hero, po skrolovaní plná */
+.site-header { position: fixed; inset: 0 0 auto 0; z-index: 100; color: #fff; transition: background .35s, box-shadow .35s, color .35s;
+  .header-inner { display: flex; align-items: center; justify-content: space-between; height: $header-h; transition: height .3s; }
+  .brand { display: flex; align-items: center; gap: 11px; color: inherit;
+    &__mark { height: 40px; width: auto; transition: transform .4s; }
+    &:hover &__mark { transform: rotate(-6deg) scale(1.06); }
+    &__text { display: flex; flex-direction: column; line-height: 1;
+      strong { font-family: $font-head; font-weight: 800; font-size: 1.3rem; letter-spacing: .07em; i { font-style: normal; color: $orange; } }
+      small { font-size: .56rem; letter-spacing: .3em; text-transform: uppercase; opacity: .8; margin-top: 5px; font-weight: 700; } } }
+  .nav { display: flex; align-items: center; gap: 4px;
+    a:not(.btn) { position: relative; padding: 10px 14px; font-weight: 600; font-size: .95rem; border-radius: 999px; transition: background .2s, color .2s;
+      &::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; background: $orange; transform: scaleX(0); transition: transform .3s; transform-origin: left; }
+      &:hover::after, &.is-active::after { transform: scaleX(1); } }
+    .nav-cta { margin-left: 10px; padding: 11px 22px; } }
+  &.is-solid, body.nav-open & { background: rgba(255, 255, 255, .88); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 8px 30px -12px rgba(20, 26, 28, .25); color: $ink;
+    .header-inner { height: 76px; } .brand__text strong { color: $ink; i { color: $orange; } } } }
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 200; background: linear-gradient(90deg, $orange, #ffb36b); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.burger { display: none; width: 46px; height: 46px; border: 0; background: rgba(255, 255, 255, .16); backdrop-filter: blur(8px); border-radius: 14px; cursor: pointer; position: relative; transition: background .3s;
+  span { position: absolute; left: 13px; right: 13px; height: 2px; background: #fff; border-radius: 2px; transition: .25s; &:nth-child(1) { top: 16px; } &:nth-child(2) { top: 22px; } &:nth-child(3) { top: 28px; } }
+  &[aria-expanded='true'] { span:nth-child(1) { top: 22px; transform: rotate(45deg); } span:nth-child(2) { opacity: 0; } span:nth-child(3) { top: 22px; transform: rotate(-45deg); } } }
+.site-header.is-solid .burger, body.nav-open .burger { background: $ink; }
+@include max(960px) {
+  .burger { display: block; }
+  .site-header .nav { position: fixed; inset: 76px 0 0 0; background: #fff; flex-direction: column; align-items: stretch; gap: 4px; padding: 24px 20px; color: $ink;
+    transform: translateX(100%); transition: transform .35s ease; overflow-y: auto;
+    a:not(.btn) { font-size: 1.3rem; padding: 16px; border-bottom: 1px solid $paper; border-radius: 0; &::after { display: none; } }
+    .nav-cta { margin: 20px 0 0; padding: 16px; }
+    &.is-open { transform: none; } }
+}
+
+/* Pätka */
+.site-footer { background: #15191b; color: #b9c1c4; padding: 72px 0 0; font-size: .95rem;
+  .footer-grid { display: grid; gap: 40px; grid-template-columns: 1.3fr .8fr 1.1fr 1.2fr; @include max(900px) { grid-template-columns: 1fr 1fr; } @include max(560px) { grid-template-columns: 1fr; } }
+  img { background: #fff; border-radius: 12px; padding: 8px 12px; margin-bottom: 18px; width: 150px; height: auto; }
+  h4 { color: #fff; font-size: 1rem; margin-bottom: 16px; letter-spacing: 0; }
+  li { margin-bottom: 8px; } a:hover { color: $orange; }
+  .footer-contact li { display: flex; gap: 10px; align-items: center; color: #fff; }
+  .footer-company { margin-top: 14px; }
+  .footer-note { font-size: .88rem; line-height: 1.6; }
+  .footer-bottom { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; margin-top: 56px; padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .85rem; } }
+.sticky-cta { display: none; }
+@include max(700px) {
+  .sticky-cta { display: flex; align-items: center; justify-content: center; gap: 8px; position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 90;
+    background: $orange; color: #fff; font-weight: 800; padding: 15px; border-radius: 999px; box-shadow: 0 14px 30px -8px rgba(0, 0, 0, .5); }
+  .site-footer { padding-bottom: 70px; }
+}
+
+/* Animácie pri skrolovaní */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s);
+  &.in { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .reveal { opacity: 1; transform: none; transition: none; } }

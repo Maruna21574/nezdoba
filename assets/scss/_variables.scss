@@ -1,0 +1,21 @@
+$ink: #202629;
+$ink-2: #2b3235;
+$muted: #667075;
+$paper: #f4f3ef;
+$white: #fff;
+$line: #d9dcd9;
+$orange: #ef6b35;
+$orange-d: #d4561f;
+
+$font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-head: 'Sora', 'Manrope', system-ui, sans-serif;
+
+$radius: 18px;
+$radius-sm: 10px;
+$shadow: 0 18px 50px -20px rgba(20, 26, 28, .35);
+$shadow-sm: 0 6px 20px -8px rgba(20, 26, 28, .25);
+$container: 1200px;
+$header-h: 104px;
+
+@mixin bp($w) { @media (min-width: $w) { @content; } }
+@mixin max($w) { @media (max-width: $w) { @content; } }
