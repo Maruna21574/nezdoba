@@ -46,7 +46,10 @@ $robots = $robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, ma
     <meta name="twitter:title" content="<?= e($pageTitle) ?>">
     <meta name="twitter:description" content="<?= e($pageDesc) ?>">
     <meta name="twitter:image" content="<?= e($ogUrl) ?>">
-    <link rel="icon" type="image/png" href="<?= e($logoPath) ?>">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= e(asset('img/favicon-32.png')) ?>">
+    <link rel="apple-touch-icon" href="<?= e(asset('img/apple-touch-icon.png')) ?>">
+    <link rel="manifest" href="site.webmanifest">
     <link rel="preload" href="assets/fonts/manrope-latin-ext-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= e(asset('fonts/fonts.css')) ?>">
