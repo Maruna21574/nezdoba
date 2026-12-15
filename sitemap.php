@@ -10,13 +10,13 @@ $content = (int)@filemtime(store_file());
 $pages = [
     ['', 'index.php', '1.0', 'weekly'], ['sluzby.php', 'sluzby.php', '0.9', 'monthly'], ['realizacie.php', 'realizacie.php', '0.9', 'weekly'],
     ['cennik.php', 'cennik.php', '0.8', 'monthly'], ['o-nas.php', 'o-nas.php', '0.7', 'monthly'], ['poradna.php', 'poradna.php', '0.8', 'weekly'],
-    ['kontakt.php', 'kontakt.php', '0.8', 'monthly'], ['ochrana-osobnych-udajov.php', 'ochrana-osobnych-udajov.php', '0.2', 'yearly'],
+    ['kontakt.php', 'kontakt.php', '0.8', 'monthly'], ['ochrana-osobnych-udajov.php', 'ochrana-osobnych-udajov.php', '0.2', 'yearly'], ['cookies.php', 'cookies.php', '0.2', 'yearly'],
 ];
 $x = fn($s) => htmlspecialchars((string)$s, ENT_XML1 | ENT_QUOTES, 'UTF-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
 foreach ($pages as [$path, $file, $prio, $freq]) {
-    $mt = max((int)filemtime(__DIR__ . '/' . $file), $file === 'ochrana-osobnych-udajov.php' ? 0 : $content);
+    $mt = max((int)filemtime(__DIR__ . '/' . $file), in_array($file, ['ochrana-osobnych-udajov.php', 'cookies.php'], true) ? 0 : $content);
     echo "<url><loc>" . $x(SITE_URL . '/' . $path) . "</loc><lastmod>" . date('Y-m-d', $mt) . "</lastmod><changefreq>$freq</changefreq><priority>$prio</priority>";
     if ($file === 'realizacie.php') {
         foreach ($GALLERY as $g) {

@@ -11,6 +11,8 @@ RewriteRule ^sitemap\.xml$ sitemap.php [L]
 RewriteRule ^llms\.txt$ llms.php [L]
 # presmerovanie starých .html odkazov
 RewriteRule ^ochrana-osobnych-udajov\.html$ ochrana-osobnych-udajov.php [R=301,L]
+RewriteRule ^cookies\.html$ cookies.php [R=301,L]
+RewriteRule ^pravne-informacie\.html$ ochrana-osobnych-udajov.php [R=301,L]
 # odkomentujte po nasadení na HTTPS:
 # RewriteCond %{HTTPS} off
 # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

@@ -201,3 +201,13 @@ input[type='range'] { width: 100%; accent-color: $orange; height: 8px; cursor: p
 .areas__note { text-align: center; color: $muted; margin: 22px 0 0; }
 .areas__note a { color: $orange-d; font-weight: 700; }
 .footer-areas { font-size: 13px; opacity: .7; line-height: 1.6; }
+
+.prose h3 { font-size: 1.15rem; margin: 22px 0 6px; }
+.prose ul, .prose ol { margin: 0 0 14px; padding-left: 22px; color: $ink-2; }
+.prose ul { list-style: disc; } .prose ol { list-style: decimal; }
+.prose li { margin-bottom: 6px; }
+.prose .tablewrap { overflow-x: auto; margin: 6px 0 16px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid $line; color: $ink-2; }
+.prose th { background: #f4f3ef; font-weight: 700; color: $ink; }
+.prose .note { background: #f4f3ef; border-left: 4px solid $orange; border-radius: 8px; padding: 14px 18px; margin: 14px 0; }

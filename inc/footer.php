@@ -34,6 +34,7 @@
     <div class="container footer-bottom">
         <span>© <?= date('Y') ?> <?= e($CONTACT['company']) ?>. <?= e(t('global.footer.rights', 'Všetky práva vyhradené.')) ?></span>
         <a href="ochrana-osobnych-udajov.php"><?= e(t('global.footer.privacy', 'Ochrana osobných údajov')) ?></a>
+        <a href="cookies.php"><?= e(t('global.footer.cookies', 'Cookies')) ?></a>
         <a href="#top"><?= e(t('global.footer.top', 'Späť na začiatok ↑')) ?></a>
     </div>
 </footer>
