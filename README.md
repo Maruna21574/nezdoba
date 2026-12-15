@@ -32,3 +32,14 @@ Klient si cez admin upravuje texty, fotky, videá, služby, recenzie, FAQ, člá
 - **Nové texty v šablónach:** stačí text zabaliť `<?= e(t('stranka.sekcia.kluc', 'Pôvodný text')) ?>` – admin si ho nájde sám (`th()` = text so zvýraznením `*slovo*`, `timg()` = obrázok).
 - Priečinky `data/`, `assets/img/`, `assets/video/` musia byť zapisovateľné pre PHP. Limit nahrávania (`upload_max_filesize`, `post_max_size`) určuje hosting – admin ho zobrazuje pri videách.
 - Zabezpečenie: relácia s `HttpOnly`/`SameSite=Strict`, CSRF token vo všetkých formulároch, zámok na 15 min po 5 zlých prihláseniach, kontrola typu a prekódovanie nahraných obrázkov, očistenie HTML v článkoch. `data/` je chránený cez `.htaccess` (Apache); na nginx treba prístup do `data/` zakázať v konfigurácii.
+
+## E-maily
+- Admin → **E-maily a odosielanie**: ukážky všetkých správ, nastavenie odosielania (SMTP alebo PHP `mail()`), testovací e-mail a chybový log.
+- Posielajú sa: dopyt majiteľovi (s tlačidlami Odpovedať/Zavolať), automatická odpoveď zákazníkovi, e-mail s odkazom na checklist (podpísaný odkaz platný 30 dní) a upozornenie majiteľovi na nového odberateľa. Texty správ sa upravujú v admine (Texty → E-maily).
+- **Odporúčané:** nastaviť SMTP schránku z hostingu (napr. `info@doména`) a v DNS mať SPF a DKIM, inak správy končia v spame. Nastavenia sú v `data/mail.json` (nie je v gite).
+- Odhlásenie z newslettra: `/unsubscribe.php` (odkaz je v každom e-maile). Tajný kľúč na podpisy je v `data/secret.key` (vzniká sám, nie je v gite).
+- Ak odoslanie zlyhá, formulár návštevníkovi stále potvrdí odoslanie a dopyt ostane v logu (admin → Dopyty).
+
+## Písma a chybová stránka
+- Písma Manrope a Sora sú v `assets/fonts/` (bez Google Fonts – rýchlejšie a bez GDPR problému).
+- Vlastná stránka 404 je `404.php` (nastavená v `.htaccess`).

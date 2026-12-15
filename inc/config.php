@@ -89,6 +89,7 @@ function csrf_token(): string
 {
     if (empty($_SESSION['csrf'])) {
         $_SESSION['csrf'] = bin2hex(random_bytes(16));
+        $_SESSION['csrf_t'] = time();
     }
     return $_SESSION['csrf'];
 }

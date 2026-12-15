@@ -9,7 +9,7 @@ function text_group_labels(): array
     return [
         'index' => 'Úvodná stránka', 'sluzby' => 'Služby', 'cennik' => 'Cenník a kalkulačka', 'o-nas' => 'O nás',
         'kontakt' => 'Kontakt', 'poradna' => 'Poradňa', 'realizacie' => 'Realizácie',
-        'global' => 'Spoločné (menu, pätička, výzvy)',
+        'global' => 'Spoločné (menu, pätička, výzvy)', 'mail' => 'E-maily (šablóny správ)',
     ];
 }
 
@@ -25,6 +25,7 @@ function text_section_labels(): array
         'interest' => 'Tlačidlo pri službách', 'packages' => 'Balíky – úvod', 'p1' => 'Balík 1', 'p2' => 'Balík 2 (zvýraznený)', 'p3' => 'Balík 3',
         'calc' => 'Kalkulačka', 'offer' => 'Odoslanie ponuky', 'cta' => 'Výzva na konci stránky', 'story' => 'Príbeh a skúsenosti', 'values' => 'Naše hodnoty',
         'info' => 'Kontaktné údaje', 'next' => 'Čo sa stane po odoslaní', 'articles' => 'Zoznam článkov',
+        'owner' => 'E-mail pre vás: nový dopyt', 'owner_sub' => 'E-mail pre vás: nový odberateľ', 'reply' => 'E-mail zákazníkovi po dopyte (potvrdenie)', 'cl' => 'E-mail s checklistom pre odberateľa', 'common' => 'Spoločné časti všetkých e-mailov',
         'footer' => 'Pätička webu', 'nav' => 'Menu', 'sticky' => 'Plávajúce tlačidlo', 'firm' => 'Karta „Kto za tým stojí“', 'checklist' => 'Box „Checklist na stiahnutie“',
     ];
 }
@@ -37,7 +38,7 @@ function text_field_label(string $key, string $type): string
     if ($type === 'timg') return 'Obrázok';
     if ($key === 'global.meta.title' || str_ends_with($key, '.meta.title')) return 'Titulok stránky (karta prehliadača a Google)';
     if (str_ends_with($key, '.meta.desc')) return 'Popis stránky pre Google (ideálne 120–160 znakov)';
-    $map = ['eyebrow' => 'Malý nadpis nad titulkom', 'title' => 'Nadpis', 'lead' => 'Úvodný text', 'text' => 'Text', 'btn' => 'Tlačidlo', 'btn1' => 'Tlačidlo 1', 'btn2' => 'Tlačidlo 2',
+    $map = ['subject' => 'Predmet e-mailu', 'text1' => 'Odsek 1', 'text2' => 'Odsek 2', 'intro' => 'Úvodný riadok', 'unsub' => 'Text o odhlásení', 'unsub_link' => 'Text odkazu na odhlásenie', 'signature' => 'Podpis', 'tagline' => 'Slogan v hlavičke', 'btn_reply' => 'Tlačidlo „Odpovedať“', 'btn_call' => 'Tlačidlo „Zavolať“', 'summary' => 'Nadpis zhrnutia', 'btn2' => 'Druhé tlačidlo', 'eyebrow' => 'Malý nadpis nad titulkom', 'title' => 'Nadpis', 'lead' => 'Úvodný text', 'text' => 'Text', 'btn' => 'Tlačidlo', 'btn1' => 'Tlačidlo 1', 'btn2' => 'Tlačidlo 2',
         'note' => 'Poznámka', 'price' => 'Cena', 'badge' => 'Štítok', 'quote' => 'Citát', 'tag' => 'Štítok', 'hint' => 'Nápoveda', 'rotate' => 'Striedajúce sa slová (oddeľte znakom |)',
         'rotate_label' => 'Text pred striedajúcimi sa slovami', 'l1' => 'Riadok / popis 1', 'l2' => 'Riadok / popis 2', 'l3' => 'Popis 3', 'l4' => 'Popis 4'];
     if (isset($map[$last])) return $map[$last];

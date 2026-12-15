@@ -4,6 +4,7 @@ require __DIR__ . '/lib/media.php';
 require __DIR__ . '/lib/lists.php';
 require __DIR__ . '/lib/texts.php';
 require __DIR__ . '/lib/logs.php';
+require_once __DIR__ . '/../inc/mailer.php';
 require __DIR__ . '/lib/pages.php';
 
 admin_boot();
@@ -25,7 +26,7 @@ if (!logged_in()) {
 
 /* ---------------------------- spracovanie formulárov ---------------------------- */
 $p = (string)($_GET['p'] ?? 'dashboard');
-$valid = ['dashboard', 'texts', 'list', 'subscribers', 'inquiries', 'contact', 'calc', 'media', 'account'];
+$valid = ['dashboard', 'texts', 'list', 'subscribers', 'inquiries', 'contact', 'calc', 'media', 'account', 'mail'];
 if (!in_array($p, $valid, true)) $p = 'dashboard';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
@@ -39,6 +40,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
 /* ---------------------------- GET akcie ---------------------------- */
 if ($p === 'subscribers' && ($_GET['export'] ?? '') === 'csv') subs_export_csv();
+if ($p === 'mail' && isset($_GET['preview'])) mail_preview((string)$_GET['preview']);
 if ($p === 'media' && isset($_GET['pdf'])) {
     $pdf = is_file(NZ_ROOT . '/data/checklist-custom.pdf') ? NZ_ROOT . '/data/checklist-custom.pdf' : NZ_ROOT . '/data/checklist-pred-stavbou.pdf';
     if (is_file($pdf)) { header('Content-Type: application/pdf'); header('Content-Disposition: inline; filename="checklist.pdf"'); readfile($pdf); exit; }
@@ -101,6 +103,37 @@ function handle_post(string $p): void
             $all['contact'] = $out;
             store_save($all) ? flash('ok', 'Kontaktné údaje boli uložené.') : flash('err', 'Uloženie sa nepodarilo.');
             redirect('contact');
+
+        case 'save_mail':
+            $cur = mail_settings();
+            $drv = (string)($_POST['driver'] ?? '');
+            $new = [
+                'driver' => in_array($drv, ['mail', 'smtp', 'file'], true) ? $drv : 'mail',
+                'from_email' => clean_text($_POST['from_email'] ?? '', 160), 'from_name' => clean_text($_POST['from_name'] ?? '', 80) ?: 'NEZDOBA',
+                'smtp_host' => preg_replace('/[^\w.\-]/', '', (string)($_POST['smtp_host'] ?? '')), 'smtp_port' => max(1, min(65535, (int)($_POST['smtp_port'] ?? 587))),
+                'smtp_secure' => in_array($_POST['smtp_secure'] ?? '', ['tls', 'ssl', 'none'], true) ? $_POST['smtp_secure'] : 'tls',
+                'smtp_user' => clean_text($_POST['smtp_user'] ?? '', 160),
+                'smtp_pass' => (string)($_POST['smtp_pass'] ?? '') !== '' ? (string)$_POST['smtp_pass'] : $cur['smtp_pass'],
+                'customer_mails' => ((string)($_POST['customer_mails'] ?? '0')) === '1',
+            ];
+            if ($new['from_email'] !== '' && !filter_var($new['from_email'], FILTER_VALIDATE_EMAIL)) { flash('err', 'Adresa odosielateľa nie je platná.'); redirect('mail'); }
+            if ($new['driver'] === 'smtp' && $new['smtp_host'] === '') { flash('err', 'Pri odosielaní cez SMTP vyplňte adresu SMTP servera.'); redirect('mail'); }
+            if (@file_put_contents(mail_settings_file(), json_encode($new, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX) === false) { flash('err', 'Nastavenia sa nepodarilo uložiť (priečinok data/ nie je zapisovateľný).'); redirect('mail'); }
+            @chmod(mail_settings_file(), 0600);
+            flash('ok', 'Nastavenia odosielania boli uložené. Odošlite si skúšobný e-mail a overte ich.');
+            redirect('mail');
+
+        case 'test_mail':
+            $to = trim((string)($_POST['to'] ?? ''));
+            if (!filter_var($to, FILTER_VALIDATE_EMAIL)) { flash('err', 'Zadajte platný e-mail príjemcu.'); redirect('mail'); }
+            $err = mail_test($to);
+            $err ? flash('err', 'Odoslanie zlyhalo: ' . $err) : flash('ok', 'Skúšobný e-mail bol odoslaný na ' . $to . '. Skontrolujte schránku (aj spam).');
+            redirect('mail');
+
+        case 'clear_mail_log':
+            @unlink(NZ_ROOT . '/data/mail-errors.log');
+            flash('ok', 'Záznam chýb bol vymazaný.');
+            redirect('mail');
 
         case 'save_calc_basic':
             $all = store_all(true);
@@ -238,7 +271,7 @@ function render_layout(string $p): void
         $q = ['g' => $g];
         $title = 'Texty: ' . (text_group_labels()[$g] ?? $g);
     }
-    $titles = ['subscribers' => 'Odberatelia newslettra', 'inquiries' => 'Dopyty z formulára', 'contact' => 'Kontakt a firma', 'calc' => 'Kalkulačka ponuky', 'media' => 'Obrázky, videá a súbory', 'account' => 'Prihlasovacie údaje'];
+    $titles = ['subscribers' => 'Odberatelia newslettra', 'inquiries' => 'Dopyty z formulára', 'contact' => 'Kontakt a firma', 'calc' => 'Kalkulačka ponuky', 'media' => 'Obrázky, videá a súbory', 'account' => 'Prihlasovacie údaje', 'mail' => 'E-maily a odosielanie'];
     $title = $titles[$rp] ?? $title;
     $flashes = $_SESSION['flash'] ?? [];
     unset($_SESSION['flash']);
@@ -274,7 +307,7 @@ function render_layout(string $p): void
         <?php
         switch ($rp) {
             case 'dashboard': page_dashboard(); break;
-            case 'texts': echo '<p class="lead">Upravte texty tejto stránky. Zmenené polia sa zvýraznia a tlačidlo „↺ pôvodný text“ vráti text, ktorý tam bol na začiatku.</p>' . render_text_group($q['g']); break;
+            case 'texts': echo ($q['g'] === 'mail' ? '<div class="alert alert--ok">V textoch e-mailov môžete použiť <code>{meno}</code> – nahradí sa menom zákazníka. Náhľad e-mailov nájdete v <a href="' . e(a_url('mail')) . '">Nastavenia → E-maily a odosielanie</a>.</div>' : '') . '<p class="lead">Upravte texty tejto stránky. Zmenené polia sa zvýraznia a tlačidlo „↺ pôvodný text“ vráti text, ktorý tam bol na začiatku.</p>' . render_text_group($q['g']); break;
             case 'list':
                 $sc = $schemas[$q['n']];
                 echo '<p class="lead">' . e($sc['desc'] ?? '') . '</p>';
@@ -286,6 +319,7 @@ function render_layout(string $p): void
             case 'calc': page_calc(); break;
             case 'media': page_media(); break;
             case 'account': page_account(); break;
+            case 'mail': page_mail(); break;
         }
         ?>
     </main>

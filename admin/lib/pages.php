@@ -32,7 +32,7 @@ function admin_menu(): array
         'Správy od návštevníkov' => [['subscribers', [], 'Odberatelia (newsletter)'], ['inquiries', [], 'Dopyty z formulára']],
         'Texty stránok' => $texts,
         'Zoznamy a galérie' => $lists,
-        'Nastavenia' => [['contact', [], 'Kontakt a firma'], ['calc', [], 'Kalkulačka ponuky'], ['media', [], 'Obrázky, videá a súbory'], ['account', [], 'Prihlasovacie údaje']],
+        'Nastavenia' => [['contact', [], 'Kontakt a firma'], ['calc', [], 'Kalkulačka ponuky'], ['mail', [], 'E-maily a odosielanie'], ['media', [], 'Obrázky, videá a súbory'], ['account', [], 'Prihlasovacie údaje']],
     ];
 }
 
@@ -112,6 +112,11 @@ function admin_health(): array
     if (!is_writable(NZ_ROOT . '/' . VID_DIR)) $w[] = 'Priečinok assets/video/ nie je zapisovateľný – nebude možné nahrávať videá.';
     if (!extension_loaded('gd')) $w[] = 'Chýba rozšírenie PHP „GD“ – nahrávanie fotiek nebude fungovať.';
     if (upload_limit() < 20 * 1048576) $w[] = 'Server povoľuje nahrať súbor len do ' . human_size(upload_limit()) . '. Väčšie videá nahrajte cez FTP alebo požiadajte hosting o zvýšenie limitu (upload_max_filesize a post_max_size).';
+    $mc = mail_settings();
+    if ($mc['driver'] === 'mail') $w[] = 'E-maily sa posielajú základnou funkciou servera, ktorá často končí v spame. Nastavte spoľahlivé odosielanie cez SMTP: Nastavenia → E-maily a odosielanie.';
+    if ($mc['driver'] === 'file') $w[] = 'Odosielanie e-mailov je v testovacom režime – e-maily sa len ukladajú do súboru a nikomu sa neposielajú.';
+    $log = NZ_ROOT . '/data/mail-errors.log';
+    if (is_file($log) && filemtime($log) > time() - 7 * 86400 && filesize($log) > 0) $w[] = 'Niektoré e-maily sa v posledných dňoch nepodarilo odoslať. Podrobnosti: Nastavenia → E-maily a odosielanie.';
     return $w;
 }
 
@@ -351,4 +356,70 @@ function page_account(): void
         <div class="savebar"><button class="btn btn--primary" type="submit">Zmeniť údaje</button></div>
     </form>
     <?php
+}
+
+/* ---------------------------- e-maily ---------------------------- */
+
+function page_mail(): void
+{
+    $c = mail_settings();
+    $log = NZ_ROOT . '/data/mail-errors.log';
+    $errs = is_file($log) ? array_slice(file($log, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [], -8) : [];
+    ?>
+    <p class="lead">Z webu odchádzajú tri druhy e-mailov: <b>vám</b> (nový dopyt, nový odberateľ) a <b>zákazníkovi</b> (potvrdenie dopytu, e-mail s checklistom a odkazom na odhlásenie). Texty všetkých e-mailov upravíte v <a href="<?= e(a_url('texts', ['g' => 'mail'])) ?>">Texty stránok → E-maily</a>.</p>
+
+    <section class="panel">
+        <h2>Náhľad e-mailov</h2>
+        <div class="previews">
+            <?php foreach (['reply' => 'Potvrdenie zákazníkovi', 'checklist' => 'Checklist pre odberateľa', 'owner' => 'Nový dopyt (pre vás)', 'owner_sub' => 'Nový odberateľ (pre vás)'] as $k => $l): ?>
+                <details class="prev"><summary><?= e($l) ?></summary><iframe src="<?= e(a_url('mail', ['preview' => $k])) ?>" title="<?= e($l) ?>" loading="lazy"></iframe></details>
+            <?php endforeach; ?>
+        </div>
+    </section>
+
+    <form method="post" class="listform panel" data-listform><?= csrf_field() ?>
+        <input type="hidden" name="action" value="save_mail">
+        <h2>Odosielanie</h2>
+        <div class="fields">
+            <label class="field field--wide"><span class="field__label">Spôsob odosielania</span>
+                <select name="driver">
+                    <option value="smtp"<?= $c['driver'] === 'smtp' ? ' selected' : '' ?>>SMTP – odporúčané (spoľahlivé doručenie)</option>
+                    <option value="mail"<?= $c['driver'] === 'mail' ? ' selected' : '' ?>>Základná funkcia servera mail() – často končí v spame</option>
+                    <option value="file"<?= $c['driver'] === 'file' ? ' selected' : '' ?>>Len uložiť do súboru – iba na testovanie</option>
+                </select></label>
+            <label class="field"><span class="field__label">E-mail odosielateľa</span><input type="email" name="from_email" value="<?= e($c['from_email']) ?>" placeholder="info@<?= e(mail_host()) ?>"><small class="hint">Musí byť na vašej doméne (napr. info@<?= e(mail_host()) ?>) a pri SMTP zhodný so schránkou.</small></label>
+            <label class="field"><span class="field__label">Meno odosielateľa</span><input type="text" name="from_name" value="<?= e($c['from_name']) ?>"></label>
+            <label class="field"><span class="field__label">SMTP server</span><input type="text" name="smtp_host" value="<?= e($c['smtp_host']) ?>" placeholder="napr. smtp.vasdomena.sk"></label>
+            <label class="field"><span class="field__label">Port</span><input type="number" name="smtp_port" value="<?= (int)$c['smtp_port'] ?>" min="1" max="65535"><small class="hint">587 (STARTTLS) alebo 465 (SSL).</small></label>
+            <label class="field"><span class="field__label">Šifrovanie</span>
+                <select name="smtp_secure">
+                    <option value="tls"<?= $c['smtp_secure'] === 'tls' ? ' selected' : '' ?>>STARTTLS (port 587)</option>
+                    <option value="ssl"<?= $c['smtp_secure'] === 'ssl' ? ' selected' : '' ?>>SSL/TLS (port 465)</option>
+                    <option value="none"<?= $c['smtp_secure'] === 'none' ? ' selected' : '' ?>>Bez šifrovania (nedoporúčané)</option>
+                </select></label>
+            <label class="field"><span class="field__label">Prihlasovacie meno k SMTP</span><input type="text" name="smtp_user" value="<?= e($c['smtp_user']) ?>" autocomplete="off"></label>
+            <label class="field"><span class="field__label">Heslo k SMTP</span><input type="password" name="smtp_pass" value="" autocomplete="new-password" placeholder="<?= $c['smtp_pass'] !== '' ? '•••••••• (uložené – nechajte prázdne, ak sa nemení)' : '' ?>"></label>
+            <label class="field field--check field--wide"><input type="hidden" name="customer_mails" value="0"><input type="checkbox" name="customer_mails" value="1"<?= $c['customer_mails'] ? ' checked' : '' ?>><span>Posielať zákazníkom automatické potvrdenie dopytu</span></label>
+        </div>
+        <p class="hint">Údaje k SMTP (server, meno, heslo) vám dá poskytovateľ hostingu alebo e-mailu. Aby e-maily nekončili v spame, musí mať doména nastavené záznamy SPF a DKIM – to vie zariadiť hosting.</p>
+        <div class="savebar"><button class="btn btn--primary" type="submit">Uložiť nastavenia</button></div>
+    </form>
+
+    <form method="post" class="panel"><?= csrf_field() ?>
+        <input type="hidden" name="action" value="test_mail">
+        <h2>Skúšobný e-mail</h2>
+        <div class="toolbar">
+            <input type="email" name="to" class="search" value="<?= e($GLOBALS['CONTACT']['email']) ?>" required aria-label="Príjemca">
+            <button class="btn btn--primary" type="submit">Odoslať skúšobný e-mail</button>
+        </div>
+        <p class="muted small">Najprv uložte nastavenia vyššie. Ak e-mail nepríde, skontrolujte spam a záznam chýb nižšie.</p>
+    </form>
+
+    <?php if ($errs): ?>
+    <section class="panel panel--warn">
+        <h2>Posledné chyby odosielania</h2>
+        <pre class="errlog"><?= e(implode("\n", $errs)) ?></pre>
+        <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="clear_mail_log"><button class="btn btn--small btn--ghost">Vymazať záznam</button></form>
+    </section>
+    <?php endif;
 }

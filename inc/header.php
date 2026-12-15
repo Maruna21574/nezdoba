@@ -47,9 +47,9 @@ $robots = $robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, ma
     <meta name="twitter:description" content="<?= e($pageDesc) ?>">
     <meta name="twitter:image" content="<?= e($ogUrl) ?>">
     <link rel="icon" type="image/png" href="<?= e($logoPath) ?>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/manrope-latin-ext-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="<?= e(asset('fonts/fonts.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/main.css')) ?>">
     <script type="application/ld+json"><?= seo_json(seo_graph($canonical, $pageTitle, $pageDesc, $CONTACT, SITE_URL . '/' . ltrim($logoPath, '/'), $ogUrl)) ?></script>
 </head>

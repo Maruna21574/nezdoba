@@ -24,3 +24,8 @@ data/.content.lock
 data/checklist-custom.pdf
 assets/img/up-*
 assets/video/up-*
+data/mail.json
+data/mail-errors.log
+data/secret.key
+data/outbox/
+data/ratelimit.json

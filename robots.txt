@@ -10,6 +10,7 @@ Disallow: /data/
 Disallow: /tools/
 Disallow: /checklist.php
 Disallow: /checklist-pdf.php
+Disallow: /unsubscribe.php
 
 # --- AI vyhľadávače a asistenti: výslovne povolené ---
 User-agent: OAI-SearchBot
@@ -39,5 +40,6 @@ Disallow: /data/
 Disallow: /tools/
 Disallow: /checklist.php
 Disallow: /checklist-pdf.php
+Disallow: /unsubscribe.php
 
 Sitemap: https://nezdoba.sk/sitemap.xml
