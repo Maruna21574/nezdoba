@@ -1,9 +1,13 @@
 # NEZDOBA – nastavenia pre Apache (webhosting)
 Options -Indexes
 DirectoryIndex index.php
+AddDefaultCharset UTF-8
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# mapa stránok a zhrnutie pre AI sa generujú dynamicky
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^llms\.txt$ llms.php [L]
 # presmerovanie starých .html odkazov
 RewriteRule ^ochrana-osobnych-udajov\.html$ ochrana-osobnych-udajov.php [R=301,L]
 # odkomentujte po nasadení na HTTPS:

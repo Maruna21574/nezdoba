@@ -9,6 +9,7 @@ if (empty($_SESSION['dl_ok']) || time() - $_SESSION['dl_ok'] > 3600) {
 $pageTitle = 'Checklist na stiahnutie | NEZDOBA';
 $pageDesc = 'Ďakujeme. Váš checklist pred začiatkom stavby je pripravený na stiahnutie.';
 $bodyClass = 'page-kontakt';
+$robots = 'noindex, nofollow';
 require __DIR__ . '/inc/header.php';
 require __DIR__ . '/inc/parts.php';
 page_hero('Poradňa', 'Ďakujeme, checklist je váš', 'Stiahnite si ho a prejdite zoznam pred začiatkom stavby.', 'IMG_2601.jpeg');

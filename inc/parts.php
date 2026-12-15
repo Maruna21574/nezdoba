@@ -84,6 +84,7 @@ function render_faq(array $faq): void
             </details>
         <?php endforeach; ?>
     </div>
+    <script type="application/ld+json"><?= seo_json(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]], array_values($faq))]) ?></script>
     <?php
 }
 
@@ -136,8 +137,10 @@ function render_contact_form(bool $compact = false, array $extra = []): void
     unset($_SESSION['form_old'], $_SESSION['form_errors']);
 }
 
-function cta_band(string $title = 'Poďme sa porozprávať o vašej stavbe', string $text = 'Úvodný nezáväzný call je za 0 €. Povieme vám, ako by mohla spolupráca vyzerať.'): void
+function cta_band(?string $title = null, ?string $text = null): void
 {
+    $title ??= t('global.cta.title', 'Poďme sa porozprávať o vašej stavbe');
+    $text ??= t('global.cta.text', 'Úvodný nezáväzný call je za 0 €. Povieme vám, ako by mohla spolupráca vyzerať.');
     ?>
     <section class="cta-band">
         <div class="container cta-band__inner reveal">
@@ -146,8 +149,8 @@ function cta_band(string $title = 'Poďme sa porozprávať o vašej stavbe', str
                 <p><?= e($text) ?></p>
             </div>
             <div class="cta-band__actions">
-                <a class="btn btn--primary btn--lg" href="kontakt.php#formular">Rezervovať nezáväzný call <?= icon('arrow') ?></a>
-                <a class="btn btn--ghost-light btn--lg" href="cennik.php#kalkulacka">Vypočítať ponuku</a>
+                <a class="btn btn--primary btn--lg" href="kontakt.php#formular"><?= e(t('global.cta.btn1', 'Rezervovať nezáväzný call')) ?> <?= icon('arrow') ?></a>
+                <a class="btn btn--ghost-light btn--lg" href="cennik.php#kalkulacka"><?= e(t('global.cta.btn2', 'Vypočítať ponuku')) ?></a>
             </div>
         </div>
     </section>
@@ -250,9 +253,9 @@ function render_firm(array $c, string $href = 'kontakt.php#formular', string $la
     <div class="firm reveal">
         <div class="firm__intro">
             <div>
-                <span class="eyebrow">Kto za tým stojí</span>
-                <h2>Za značkou NEZDOBA stojí <?= e(str_replace(' ', "\u{00A0}", $c['company'])) ?></h2>
-                <p>Riadime stavebné projekty od plánu po odovzdanie. Radi sa s vami porozprávame osobne – prvý call je nezáväzný a za 0 €.</p>
+                <span class="eyebrow"><?= e(t('global.firm.eyebrow', 'Kto za tým stojí')) ?></span>
+                <h2><?= e(t('global.firm.title', 'Za značkou NEZDOBA stojí')) ?> <?= e(str_replace(' ', "\u{00A0}", $c['company'])) ?></h2>
+                <p><?= e(t('global.firm.text', 'Riadime stavebné projekty od plánu po odovzdanie. Radi sa s vami porozprávame osobne – prvý call je nezáväzný a za 0 €.')) ?></p>
             </div>
             <a class="btn btn--dark" href="<?= e($href) ?>"><?= e($label) ?> <?= icon('arrow') ?></a>
         </div>
@@ -260,7 +263,7 @@ function render_firm(array $c, string $href = 'kontakt.php#formular', string $la
             <div class="firm__fact"><?= icon('user') ?><small>Spoločnosť</small><strong><?= e($c['company']) ?></strong></div>
             <div class="firm__fact"><?= icon('check') ?><small>IČO</small><strong><?= e($c['ico']) ?></strong></div>
             <div class="firm__fact"><?= icon('pin') ?><small>Sídlo</small><strong><?= e($c['city']) ?>, Slovensko</strong></div>
-            <div class="firm__fact"><?= icon('pin') ?><small>Pôsobnosť</small><strong>Žilinský kraj a širší región</strong></div>
+            <div class="firm__fact"><?= icon('pin') ?><small>Pôsobnosť</small><strong><?= e(t('global.firm.scope', 'Žilinský kraj a širší región')) ?></strong></div>
             <div class="firm__fact firm__fact--wide"><?= icon('mail') ?><small>E-mail</small><strong><a href="mailto:<?= e($c['email']) ?>"><?= e($c['email']) ?></a></strong></div>
         </div>
     </div>
@@ -282,9 +285,9 @@ function render_checklist_box(string $source = 'poradna', string $variant = ''):
             </div>
         </div>
         <div class="clbox__body">
-            <span class="eyebrow">Zadarmo na stiahnutie</span>
-            <h2>Checklist: 40 vecí, ktoré treba skontrolovať pred stavbou</h2>
-            <p>Prehľadný PDF zoznam od pozemku cez povolenia a rozpočet až po odovzdanie. Zadajte e-mail a stiahnete ho hneď.</p>
+            <span class="eyebrow"><?= e(t('global.checklist.eyebrow', 'Zadarmo na stiahnutie')) ?></span>
+            <h2><?= e(t('global.checklist.title', 'Checklist: 40 vecí, ktoré treba skontrolovať pred stavbou')) ?></h2>
+            <p><?= e(t('global.checklist.text', 'Prehľadný PDF zoznam od pozemku cez povolenia a rozpočet až po odovzdanie. Zadajte e-mail a stiahnete ho hneď.')) ?></p>
             <?php if ($flash): ?><div class="flash <?= $flash['ok'] ? 'flash--ok' : 'flash--err' ?>" role="alert"><?= e($flash['msg']) ?></div><?php endif; ?>
             <form class="clform" method="post" action="checklist.php" novalidate>
                 <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
@@ -292,7 +295,7 @@ function render_checklist_box(string $source = 'poradna', string $variant = ''):
                 <div class="hp" aria-hidden="true"><label>Web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
                 <div class="clform__row">
                     <input type="email" name="email" placeholder="Váš e-mail" required autocomplete="email" aria-label="Váš e-mail">
-                    <button class="btn btn--primary" type="submit">Stiahnuť checklist <?= icon('arrow') ?></button>
+                    <button class="btn btn--primary" type="submit"><?= e(t('global.checklist.btn', 'Stiahnuť checklist')) ?> <?= icon('arrow') ?></button>
                 </div>
                 <label class="check">
                     <input type="checkbox" name="consent" value="1" required>
@@ -302,4 +305,22 @@ function render_checklist_box(string $source = 'poradna', string $variant = ''):
         </div>
     </div>
     <?php
+}
+
+/** Číslo v pásiku štatistík: „10+“ → animované počítadlo s príponou; text bez čísla sa zobrazí ako je. */
+function stat_value(string $v): string
+{
+    $v = trim($v);
+    if (preg_match('/^(\d{1,6})(.*)$/u', $v, $m)) {
+        return '<strong data-count="' . (int)$m[1] . '"' . ($m[2] !== '' ? ' data-suffix="' . e($m[2]) . '"' : '') . '>' . e($v) . '</strong>';
+    }
+    return '<strong>' . e($v) . '</strong>';
+}
+
+/** Vyberie FAQ podľa poradia; položky, ktoré v zozname už nie sú (klient ich zmazal), preskočí. */
+function faq_pick(array $faq, array $indexes): array
+{
+    $out = [];
+    foreach ($indexes as $i) if (isset($faq[$i])) $out[] = $faq[$i];
+    return $out ?: array_slice($faq, 0, 4);
 }

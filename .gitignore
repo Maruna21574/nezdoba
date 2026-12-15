@@ -14,3 +14,13 @@ Thumbs.db
 .vscode/
 .idea/
 *.map
+
+# admin: prihlasovacie údaje, upravený obsah, nahrané súbory (na serveri ich spravuje admin, nie git)
+data/admin.json
+data/login-attempts.json
+data/content.json
+data/*.tmp
+data/.content.lock
+data/checklist-custom.pdf
+assets/img/up-*
+assets/video/up-*

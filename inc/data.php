@@ -1,5 +1,6 @@
 <?php
-/** Dáta webu: galéria, služby, proces, recenzie, FAQ. */
+/** Dáta webu: galéria, služby, proces, recenzie, FAQ. Zoznamy upravené v admine (data/content.json) majú prednosť. */
+require_once __DIR__ . '/store.php';
 
 $GALLERY = [
     ['img' => 'IMG_9509.jpeg', 'cat' => 'domy',      'title' => 'Rodinný dom vo výstavbe',        'text' => 'Murivo a krov – koordinácia nadväznosti profesií na jednej stavbe.', 'alt' => 'Rodinný dom vo výstavbe s hotovým krovom'],
@@ -88,6 +89,12 @@ $FAQ = [
     ['q' => 'Môžem využiť vlastných dodávateľov?', 'a' => 'Áno. Ak už máte vlastných remeselníkov, zosúladíme ich práce a postaráme sa o harmonogram a prehľad nákladov.'],
 ];
 
+// Ďalšie otázky – odpovedajú na to, čo stavebníci reálne hľadajú (Google, AI asistenti). Na koniec zoznamu, aby sa nezmenilo poradie v Cenníku.
+$FAQ[] = ['q' => 'Koľko stojí riadenie stavby rodinného domu?', 'a' => 'Cena našej služby riadenia závisí od rozsahu a typu projektu. Koordinácia a príprava začína od 490 €, orientačný odhad si viete spočítať v online kalkulačke v Cenníku. Ide o cenu služby riadenia, nie o cenu samotnej stavby – presnú ponuku pripravíme po nezáväznej konzultácii.'];
+$FAQ[] = ['q' => 'Čo je koordinácia stavby a prečo sa oplatí?', 'a' => 'Koordinácia stavby znamená, že jeden partner drží v rukách plán, dodávateľov, nadväznosť prác a rozpočtový prehľad. Stavebník tak nemusí sám riešiť desiatky telefonátov s remeselníkmi, znižuje sa riziko prestojov a prekvapení v rozpočte.'];
+$FAQ[] = ['q' => 'Pôsobíte v Martine, Žiline a okolí?', 'a' => 'Áno. Sídlime v Martine a realizáciu priamo na stavbe zabezpečujeme v Žilinskom kraji – napríklad v Martine, Žiline, Vrútkach, Ružomberku, Liptovskom Mikuláši, Dolnom Kubíne alebo Čadci. Riadenie a koordináciu výstavby vieme dohodnúť aj mimo kraja.'];
+$FAQ[] = ['q' => 'Ako vybrať dodávateľa stavby domu?', 'a' => 'Pýtajte si viac ponúk a porovnávajte ich podľa rozsahu prác, nielen podľa ceny. V zmluve má byť jasný rozsah, termíny, platobný kalendár viazaný na hotové etapy a zodpovednosť za vady. S výberom a koordináciou dodávateľov vám vieme pomôcť.'];
+$FAQ[] = ['q' => 'Dá sa riadenie zapojiť aj do už rozbehnutej stavby?', 'a' => 'Často áno – záleží na štádiu stavby. Najprv si prejdeme aktuálny stav, harmonogram a rozpočet a dohodneme, čo má zmysel prebrať. Úvodný call je nezáväzný a za 0 €.'];
 $QUIZ = [
     ['q' => 'Máte vybraný a vysporiadaný pozemok?',                      'tip' => 'Pozemok, prístup a siete rozhodujú o termíne aj rozpočte – overte ich ako prvé.'],
     ['q' => 'Máte hotový projekt alebo aspoň jasne definovaný zámer?',   'tip' => 'Bez jasného rozsahu sa rozpočet aj harmonogram len odhadujú. Pomôžeme vám ho ujasniť.'],
@@ -105,14 +112,17 @@ $B3D = [
 ];
 
 $NAV = [
-    'index.php'      => 'Domov',
-    'sluzby.php'     => 'Služby',
-    'realizacie.php' => 'Realizácie',
-    'cennik.php'     => 'Cenník',
-    'o-nas.php'      => 'O nás',
-    'poradna.php'    => 'Poradňa',
-    'kontakt.php'    => 'Kontakt',
+    'index.php'      => t('global.nav.home', 'Domov'),
+    'sluzby.php'     => t('global.nav.services', 'Služby'),
+    'realizacie.php' => t('global.nav.projects', 'Realizácie'),
+    'cennik.php'     => t('global.nav.pricing', 'Cenník'),
+    'o-nas.php'      => t('global.nav.about', 'O nás'),
+    'poradna.php'    => t('global.nav.advice', 'Poradňa'),
+    'kontakt.php'    => t('global.nav.contact', 'Kontakt'),
 ];
+
+// Zoznamy upravené klientom v admine nahradia pôvodné hodnoty vyššie.
+store_apply_lists(['GALLERY', 'GALLERY_CATS', 'VIDEOS', 'STEPS', 'SERVICES', 'USPS', 'REVIEWS', 'FAQ', 'QUIZ', 'B3D']);
 
 function icon(string $name): string
 {

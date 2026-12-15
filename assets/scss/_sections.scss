@@ -192,3 +192,12 @@ input[type='range'] { width: 100%; accent-color: $orange; height: 8px; cursor: p
   .mini-steps { counter-reset: m; display: grid; gap: 10px; li { counter-increment: m; display: block; margin: 0; padding-left: 36px; position: relative; color: #d3dadc; font-size: .94rem; &::before { content: counter(m); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: $orange; color: #fff; font-weight: 800; font-size: .8rem; display: grid; place-items: center; } } } }
 .company { background: #fff; border-radius: $radius; padding: 32px; border: 1px solid $line; h3 { margin-bottom: 16px; } dl { display: grid; grid-template-columns: 140px 1fr; gap: 10px 16px; dt { color: $muted; } dd { font-weight: 600; } } }
 .prose { h2 { font-size: 1.5rem; margin: 36px 0 10px; } p { color: $ink-2; margin-bottom: 10px; } a { color: $orange; text-decoration: underline; } }
+
+// SEO: oblasti pôsobenia, riadok nad H1, pätička
+.hero__eyebrow { display: inline-block; margin-bottom: 14px; }
+.areas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.areas li { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; border: 2px solid $line; background: #fff; font-weight: 700; font-size: 15px; }
+.areas .ico { width: 16px; height: 16px; color: $orange; }
+.areas__note { text-align: center; color: $muted; margin: 22px 0 0; }
+.areas__note a { color: $orange-d; font-weight: 700; }
+.footer-areas { font-size: 13px; opacity: .7; line-height: 1.6; }

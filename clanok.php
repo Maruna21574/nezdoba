@@ -7,6 +7,7 @@ if (!$article) {
     http_response_code(404);
     $pageTitle = 'Článok sa nenašiel | NEZDOBA';
     $pageDesc = 'Požadovaný článok neexistuje.';
+    $robots = 'noindex, follow';
     require __DIR__ . '/inc/header.php';
     require __DIR__ . '/inc/parts.php';
     page_hero('Poradňa', 'Článok sa nenašiel', 'Skúste sa vrátiť na prehľad článkov.', 'IMG_9509.jpeg');
@@ -18,18 +19,20 @@ $pageTitle = $article['title'] . ' | Poradňa NEZDOBA';
 $pageDesc = $article['excerpt'];
 $pageImage = $article['img'];
 $activePage = 'poradna.php';
+$canonicalPath = 'clanok.php?s=' . $article['slug'];
 require __DIR__ . '/inc/header.php';
 require __DIR__ . '/inc/parts.php';
 page_hero($article['tag'] . ' · ' . $article['read'] . ' min čítania', $article['title'], $article['excerpt'], $article['img']);
 $others = array_values(array_filter($ARTICLES, fn($a) => $a['slug'] !== $article['slug']));
 ?>
-<script type="application/ld+json"><?= json_encode([
+<script type="application/ld+json"><?= seo_json([
     '@context' => 'https://schema.org', '@type' => 'Article',
-    'headline' => $article['title'], 'description' => $article['excerpt'],
-    'datePublished' => $article['date'], 'image' => SITE_URL . '/assets/img/' . $article['img'],
-    'author' => ['@type' => 'Organization', 'name' => 'NEZDOBA'],
-    'publisher' => ['@type' => 'Organization', 'name' => $CONTACT['company']],
-], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonical],
+    'headline' => $article['title'], 'description' => $article['excerpt'], 'keywords' => $article['tag'] . ', riadenie výstavby, stavba domu, Žilinský kraj',
+    'datePublished' => $article['date'], 'dateModified' => $article['date'], 'inLanguage' => 'sk-SK',
+    'image' => SITE_URL . '/assets/img/' . $article['img'],
+    'author' => ['@id' => SITE_URL . '/#organization'], 'publisher' => ['@id' => SITE_URL . '/#organization'],
+]) ?></script>
 <article class="section">
     <div class="container container--narrow">
         <p class="article-meta"><a href="poradna.php">← Poradňa</a> · <?= e(sk_date($article['date'])) ?></p>

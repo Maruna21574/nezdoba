@@ -4,7 +4,10 @@
  * Upravte kontaktné údaje, e-mail pre dopyty a koeficienty kalkulačky.
  */
 
-if (session_status() === PHP_SESSION_NONE) {
+require_once __DIR__ . '/store.php';
+
+// Admin má vlastnú reláciu (admin/bootstrap.php), preto sa tu nespúšťa.
+if (!defined('NZ_ADMIN') && session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
@@ -22,9 +25,17 @@ $CONTACT = [
     'ico'     => '56225890',
     'city'    => 'Martin',
     'region'  => 'Žilinský kraj',
-    'facebook'  => '',
+    'facebook'  => '',   // odkaz na Facebook stránku (pre Google/AI ako „sameAs“)
     'instagram' => '',
+    'gbp'       => '',   // odkaz na Google Business Profile / Google Maps
+    'street'    => '',   // ulica a číslo (ak chcete zverejniť adresu)
+    'zip'       => '',
+    'gsc'       => '',   // overovací kód Google Search Console
+    'bing'      => '',   // overovací kód Bing Webmaster
 ];
+
+// Údaje upravené v admine majú prednosť pred hodnotami vyššie.
+$CONTACT = array_replace($CONTACT, array_intersect_key((array)store_get('contact', []), $CONTACT));
 
 // Recenzie: kým sú v data.php označené 'demo' => true, zobrazia sa s poznámkou „ukážkový text“.
 // Po nahradení reálnymi recenziami nastavte 'demo' => false.
@@ -58,6 +69,9 @@ $CALC = [
         'ihned'    => ['label' => 'Potrebujem začať ihneď',           'factor' => 1.30],
     ],
 ];
+
+// Kalkulačka upravená v admine (celé podsekcie sa nahrádzajú, aby sa dali položky aj mazať).
+$CALC = array_replace($CALC, array_intersect_key((array)store_get('calc', []), $CALC));
 
 function e($s): string
 {
@@ -97,7 +111,7 @@ function calc_offer(array $in, array $CALC): array
     $from = (int)(round($sum * (1 - $CALC['spread']) / 10) * 10);
     $to   = (int)(round($sum * (1 + $CALC['spread']) / 10) * 10);
     return [
-        'from' => max($from, 490), 'to' => max($to, 490),
+        'from' => max($from, (int)$CALC['base']), 'to' => max($to, (int)$CALC['base']),
         'type' => $type['label'], 'urgency' => $urg['label'],
         'area' => $area, 'services' => $chosen,
     ];

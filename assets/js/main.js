@@ -124,7 +124,7 @@
       let sum = C.base * C.types[s.type].factor + Math.max(0, (s.area - 100) / 10) * C.perTenM2;
       s.services.forEach(k => sum += C.services[k].price);
       sum *= C.urgency[s.urgency].factor;
-      return { from: Math.max(490, Math.round(sum * (1 - C.spread) / 10) * 10), to: Math.max(490, Math.round(sum * (1 + C.spread) / 10) * 10) };
+      return { from: Math.max(C.base, Math.round(sum * (1 - C.spread) / 10) * 10), to: Math.max(C.base, Math.round(sum * (1 + C.spread) / 10) * 10) };
     };
     const update = () => {
       const s = state(), r = compute(s);

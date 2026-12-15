@@ -1,12 +1,15 @@
 <?php
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/data.php';
-$pageTitle = $pageTitle ?? 'NEZDOBA | Riadená výstavba a koordinácia stavieb';
-$pageDesc  = $pageDesc ?? 'Riadená výstavba, koordinácia stavebných prác a organizácia realizácie. NEZDOBA pomáha klientom riadiť stavebné projekty, dodávateľov, harmonogram a rozpočet. Žilinský kraj, riadenie projektov aj v širšom regióne.';
+require_once __DIR__ . '/seo.php';
+$pageTitle = $pageTitle ?? t('global.meta.title', 'Riadenie výstavby a stavieb – Martin, Žilina | NEZDOBA');
+$pageDesc  = $pageDesc ?? t('global.meta.desc', 'Riadenie výstavby rodinných domov v Martine, Žiline a Žilinskom kraji: koordinácia dodávateľov, harmonogram, rozpočet a kontrola stavby. Konzultácia 0 €.');
 $activePage = $activePage ?? basename($_SERVER['SCRIPT_NAME']);
-$ogImage = 'og-image.jpg'; // jednotný značkový obrázok pre zdieľanie (1200x630)
+$ogUrl = SITE_URL . '/' . ltrim(slot('og-image', 'assets/img/og-image.jpg'), '/'); // jednotný značkový obrázok pre zdieľanie (1200x630)
+$logoPath = slot('logo', 'assets/img/nezdoba-logo.png');
 $bodyClass = $bodyClass ?? '';
-$canonical = SITE_URL . '/' . ($activePage === 'index.php' ? '' : $activePage);
+$canonical = SITE_URL . '/' . ($canonicalPath ?? ($activePage === 'index.php' ? '' : $activePage));
+$robots = $robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 ?><!doctype html>
 <html lang="sk">
 <head>
@@ -16,41 +19,39 @@ $canonical = SITE_URL . '/' . ($activePage === 'index.php' ? '' : $activePage);
     <meta name="description" content="<?= e($pageDesc) ?>">
     <meta name="theme-color" content="#202629">
     <link rel="canonical" href="<?= e($canonical) ?>">
+    <meta name="robots" content="<?= e($robots) ?>">
+    <meta name="author" content="NEZDOBA">
+    <meta name="geo.region" content="SK-ZA">
+    <meta name="geo.placename" content="<?= e($CONTACT['city']) ?>">
+    <meta name="geo.position" content="49.0665;18.9214">
+    <meta name="ICBM" content="49.0665, 18.9214">
+    <link rel="alternate" hreflang="sk" href="<?= e($canonical) ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= e($canonical) ?>">
+    <link rel="alternate" type="text/plain" href="<?= e(SITE_URL) ?>/llms.txt" title="Zhrnutie webu pre AI asistentov">
+<?php if (!empty($CONTACT['gsc'])): ?>    <meta name="google-site-verification" content="<?= e($CONTACT['gsc']) ?>">
+<?php endif; if (!empty($CONTACT['bing'])): ?>    <meta name="msvalidate.01" content="<?= e($CONTACT['bing']) ?>">
+<?php endif; ?>
     <meta property="og:type" content="website">
     <meta property="og:locale" content="sk_SK">
     <meta property="og:title" content="<?= e($pageTitle) ?>">
     <meta property="og:description" content="<?= e($pageDesc) ?>">
     <meta property="og:url" content="<?= e($canonical) ?>">
-    <meta property="og:image" content="<?= e(SITE_URL . '/assets/img/' . $ogImage) ?>">
+    <meta property="og:image" content="<?= e($ogUrl) ?>">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="NEZDOBA – Riadená výstavba: od predstavy až po realizáciu">
     <meta property="og:site_name" content="NEZDOBA">
+    <meta property="og:locale:alternate" content="cs_CZ">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?= e($pageTitle) ?>">
     <meta name="twitter:description" content="<?= e($pageDesc) ?>">
-    <meta name="twitter:image" content="<?= e(SITE_URL . '/assets/img/' . $ogImage) ?>">
-    <link rel="icon" type="image/png" href="assets/img/nezdoba-logo.png">
+    <meta name="twitter:image" content="<?= e($ogUrl) ?>">
+    <link rel="icon" type="image/png" href="<?= e($logoPath) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(asset('css/main.css')) ?>">
-    <script type="application/ld+json">
-    <?= json_encode([
-        '@context' => 'https://schema.org',
-        '@type' => 'GeneralContractor',
-        'name' => 'NEZDOBA – Riadená výstavba',
-        'legalName' => $CONTACT['company'],
-        'url' => SITE_URL,
-        'image' => SITE_URL . '/assets/img/nezdoba-logo.png',
-        'email' => $CONTACT['email'],
-        'vatID' => null,
-        'taxID' => $CONTACT['ico'],
-        'address' => ['@type' => 'PostalAddress', 'addressLocality' => $CONTACT['city'], 'addressCountry' => 'SK'],
-        'areaServed' => ['Žilinský kraj', 'Slovensko'],
-        'description' => 'Riadená výstavba, koordinácia stavebných prác a organizácia realizácie.',
-    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
-    </script>
+    <script type="application/ld+json"><?= seo_json(seo_graph($canonical, $pageTitle, $pageDesc, $CONTACT, SITE_URL . '/' . ltrim($logoPath, '/'), $ogUrl)) ?></script>
 </head>
 <body class="<?= e($bodyClass) ?>">
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -58,13 +59,13 @@ $canonical = SITE_URL . '/' . ($activePage === 'index.php' ? '' : $activePage);
 <header class="site-header" id="top">
     <div class="container header-inner">
         <a class="brand" href="index.php" aria-label="NEZDOBA – Riadená výstavba, domov">
-            <img src="assets/img/nezdoba-logo.png" alt="NEZDOBA | Riadená výstavba" width="120" height="76">
+            <img src="<?= e($logoPath) ?>" alt="NEZDOBA | Riadená výstavba" width="120" height="76">
         </a>
         <nav class="nav" id="nav" aria-label="Hlavná navigácia">
             <?php foreach ($NAV as $href => $label): ?>
                 <a href="<?= e($href) ?>" <?= $activePage === $href ? 'class="is-active" aria-current="page"' : '' ?>><?= e($label) ?></a>
             <?php endforeach; ?>
-            <a class="btn btn--primary nav-cta" href="kontakt.php#formular">Dohodnúť konzultáciu</a>
+            <a class="btn btn--primary nav-cta" href="kontakt.php#formular"><?= e(t('global.nav.cta', 'Dohodnúť konzultáciu')) ?></a>
         </nav>
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>

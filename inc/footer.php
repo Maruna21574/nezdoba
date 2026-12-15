@@ -3,11 +3,12 @@
 <footer class="site-footer">
     <div class="container footer-grid">
         <div class="footer-brand">
-            <img src="assets/img/nezdoba-logo.png" alt="NEZDOBA" width="140" height="88" loading="lazy">
-            <p>Riadená výstavba a koordinácia stavieb. Od predstavy až po realizáciu.</p>
+            <img src="<?= e(slot('logo', 'assets/img/nezdoba-logo.png')) ?>" alt="NEZDOBA" width="140" height="88" loading="lazy">
+            <p><?= e(t('global.footer.about', 'Riadená výstavba a koordinácia stavieb. Od predstavy až po realizáciu.')) ?></p>
+            <p class="footer-areas"><?= e(t('global.footer.areas_label', 'Pôsobíme v oblastiach:')) ?> <?= e(implode(', ', seo_areas())) ?></p>
         </div>
         <div>
-            <h4>Navigácia</h4>
+            <h4><?= e(t('global.footer.h_nav', 'Navigácia')) ?></h4>
             <ul>
                 <?php foreach ($NAV as $href => $label): ?>
                     <li><a href="<?= e($href) ?>"><?= e($label) ?></a></li>
@@ -15,7 +16,7 @@
             </ul>
         </div>
         <div>
-            <h4>Kontakt</h4>
+            <h4><?= e(t('global.footer.h_contact', 'Kontakt')) ?></h4>
             <ul class="footer-contact">
                 <li><?= icon('mail') ?><a href="mailto:<?= e($CONTACT['email']) ?>"><?= e($CONTACT['email']) ?></a></li>
                 <?php if ($CONTACT['phone']): ?>
@@ -26,19 +27,19 @@
             <p class="footer-company"><?= e($CONTACT['company']) ?><br>IČO: <?= e($CONTACT['ico']) ?></p>
         </div>
         <div>
-            <h4>Rozsah služieb</h4>
-            <p class="footer-note">Zabezpečujeme riadenie procesu výstavby, nie výkon odborných činností vyhradených autorizovaným osobám alebo zákonnému stavebnému dozoru.</p>
+            <h4><?= e(t('global.footer.h_scope', 'Rozsah služieb')) ?></h4>
+            <p class="footer-note"><?= e(t('global.footer.scope', 'Zabezpečujeme riadenie procesu výstavby, nie výkon odborných činností vyhradených autorizovaným osobám alebo zákonnému stavebnému dozoru.')) ?></p>
         </div>
     </div>
     <div class="container footer-bottom">
-        <span>© <?= date('Y') ?> <?= e($CONTACT['company']) ?>. Všetky práva vyhradené.</span>
-        <a href="ochrana-osobnych-udajov.php">Ochrana osobných údajov</a>
-        <a href="#top">Späť na začiatok ↑</a>
+        <span>© <?= date('Y') ?> <?= e($CONTACT['company']) ?>. <?= e(t('global.footer.rights', 'Všetky práva vyhradené.')) ?></span>
+        <a href="ochrana-osobnych-udajov.php"><?= e(t('global.footer.privacy', 'Ochrana osobných údajov')) ?></a>
+        <a href="#top"><?= e(t('global.footer.top', 'Späť na začiatok ↑')) ?></a>
     </div>
 </footer>
 
 <div class="progress" id="progress"></div>
-<a class="sticky-cta" href="kontakt.php#formular">Rezervovať nezáväzný call <?= icon('arrow') ?></a>
+<a class="sticky-cta" href="kontakt.php#formular"><?= e(t('global.sticky.cta', 'Rezervovať nezáväzný call')) ?> <?= icon('arrow') ?></a>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galéria" hidden>
     <button class="lb-close" data-lb="close" aria-label="Zavrieť"><?= icon('close') ?></button>

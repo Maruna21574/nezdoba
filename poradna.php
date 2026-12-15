@@ -1,11 +1,12 @@
 <?php
-$pageTitle = 'Poradňa | Rady k stavbe, rozpočtu a plánovaniu – NEZDOBA';
-$pageDesc = 'Praktické rady pre stavebníkov: čo skontrolovať pred stavbou, prečo sa stavby predražujú, ako vyzerá dobrý harmonogram. Plus checklist na stiahnutie zadarmo.';
+require_once __DIR__ . '/inc/config.php';
+$pageTitle = t('poradna.meta.title', 'Poradňa pre stavebníkov – rozpočet, harmonogram | NEZDOBA');
+$pageDesc = t('poradna.meta.desc', 'Praktické rady pre stavbu domu: čo skontrolovať pred stavbou, prečo sa stavby predražujú, ako vyzerá dobrý harmonogram. Checklist zadarmo.');
 $pageImage = 'IMG_9509.jpeg';
 require __DIR__ . '/inc/header.php';
 require __DIR__ . '/inc/parts.php';
 require __DIR__ . '/inc/articles.php';
-page_hero('Poradňa', 'Rady pre ľudí, ktorí plánujú stavať', 'Krátke a praktické články o plánovaní, rozpočte a riadení stavby – bez zbytočnej vaty.', 'IMG_9509.jpeg');
+page_hero(t('poradna.hero.eyebrow', 'Poradňa'), t('poradna.hero.title', 'Rady pre ľudí, ktorí plánujú stavať'), t('poradna.hero.lead', 'Krátke a praktické články o plánovaní, rozpočte a riadení stavby – bez zbytočnej vaty.'), timg('poradna.hero.img', 'IMG_9509.jpeg'));
 ?>
 <section class="section">
     <div class="container">
@@ -15,7 +16,7 @@ page_hero('Poradňa', 'Rady pre ľudí, ktorí plánujú stavať', 'Krátke a pr
 
 <section class="section section--paper">
     <div class="container">
-        <?php section_head('Články', 'Čo sa oplatí vedieť pred stavbou', 'Krátke čítanie, ktoré vám môže ušetriť čas aj peniaze.'); ?>
+        <?php section_head(t('poradna.articles.eyebrow', 'Články'), t('poradna.articles.title', 'Čo sa oplatí vedieť pred stavbou'), t('poradna.articles.lead', 'Krátke čítanie, ktoré vám môže ušetriť čas aj peniaze.')); ?>
         <div class="articles articles--list">
             <?php foreach ($ARTICLES as $i => $a): ?>
                 <a class="acard reveal<?= $i === 0 ? ' acard--lead' : '' ?>" href="clanok.php?s=<?= e($a['slug']) ?>">
@@ -32,4 +33,11 @@ page_hero('Poradňa', 'Rady pre ľudí, ktorí plánujú stavať', 'Krátke a pr
     </div>
 </section>
 
-<?php cta_band('Máte konkrétnu otázku k vašej stavbe?', 'Napíšte nám alebo si dohodnite nezáväzný call – úvodná konzultácia je za 0 €.'); require __DIR__ . '/inc/footer.php'; ?>
+<section class="section">
+    <div class="container container--narrow">
+        <?php section_head(t('poradna.faq.eyebrow', 'Časté otázky'), t('poradna.faq.title', 'Riadenie stavby: odpovede na otázky stavebníkov'), t('poradna.faq.lead', 'Cena, rozsah služby, dodávatelia, pôsobnosť – najčastejšie otázky pred začatím stavby.'), true); ?>
+        <?php render_faq($FAQ); ?>
+    </div>
+</section>
+
+<?php cta_band(t('poradna.cta.title', 'Máte konkrétnu otázku k vašej stavbe?'), t('poradna.cta.text', 'Napíšte nám alebo si dohodnite nezáväzný call – úvodná konzultácia je za 0 €.')); require __DIR__ . '/inc/footer.php'; ?>

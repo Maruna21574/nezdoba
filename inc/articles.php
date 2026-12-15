@@ -134,6 +134,9 @@ $ARTICLES = [
     ],
 ];
 
+require_once __DIR__ . '/store.php';
+store_apply_lists(['ARTICLES']);
+
 function article_by_slug(array $articles, string $slug): ?array
 {
     foreach ($articles as $a) if ($a['slug'] === $slug) return $a;
