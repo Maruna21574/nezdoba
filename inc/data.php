@@ -42,14 +42,14 @@ $STEPS = [
 
 $SERVICES = [
     [
-        'n' => '01', 'slug' => 'realizacia', 'title' => 'Realizácia', 'reach' => 'Žilinský kraj',
+        'n' => '01', 'slug' => 'realizacia', 'title' => 'Realizácia', 'reach' => 'Celé Slovensko',
         'lead' => 'Riadená realizácia stavebných prác',
-        'text' => 'V Žilinskom kraji zabezpečujeme riadenú realizáciu priamo na stavbe – od organizácie pracovníkov po kontrolu priebehu.',
+        'text' => 'Po celom Slovensku zabezpečujeme riadenú realizáciu priamo na stavbe – od organizácie pracovníkov po kontrolu priebehu.',
         'items' => ['Realizácia stavebných prác', 'Koordinácia jednotlivých profesií', 'Organizácia pracovníkov', 'Zabezpečenie nadväznosti prác', 'Kontrola priebehu realizácie'],
         'img' => 'IMG_7216.jpeg',
     ],
     [
-        'n' => '02', 'slug' => 'riadenie', 'title' => 'Riadenie', 'reach' => 'Širší regionálny dosah',
+        'n' => '02', 'slug' => 'riadenie', 'title' => 'Riadenie', 'reach' => 'Celé Slovensko',
         'lead' => 'Riadenie a koordinácia výstavby',
         'text' => 'Ak už máte vlastných dodávateľov alebo staviate ďalej od nás, preberieme organizáciu projektu a držíme nad ním prehľad.',
         'items' => ['Koordinácia dodávateľov', 'Harmonogram stavby', 'Rozpočtový prehľad', 'Organizácia projektu', 'Priebežné reportovanie klientovi'],
@@ -66,7 +66,7 @@ $USPS = [
 
 // POZOR: recenzie sú ukážkové. Nahraďte ich reálnymi a nastavte 'demo' => false.
 $REVIEWS = [
-    ['name' => 'Meno klienta', 'project' => 'Rodinný dom, Žilinský kraj', 'stars' => 5, 'demo' => true,
+    ['name' => 'Meno klienta', 'project' => 'Rodinný dom', 'stars' => 5, 'demo' => true,
      'text' => 'Sem vložte skutočnú recenziu klienta – napríklad o tom, ako koordinácia ušetrila čas a nervy počas celej stavby.'],
     ['name' => 'Meno klienta', 'project' => 'Rekonštrukcia', 'stars' => 5, 'demo' => true,
      'text' => 'Sem vložte skutočnú recenziu klienta – napríklad o prehľade v harmonograme a o tom, že sa termíny držali.'],
@@ -85,14 +85,14 @@ $FAQ = [
     ['q' => 'Vykonávate aj odborné činnosti ako stavebný dozor?', 'a' => 'Zabezpečujeme riadenie procesu výstavby, nie výkon odborných činností vyhradených autorizovaným osobám alebo zákonnému stavebnému dozoru. Konkrétne hranice služby si vždy dohodneme v zmluve.'],
     ['q' => 'Koľko stojí úvodná konzultácia?', 'a' => 'Úvodný nezáväzný call je za 0 €. Prejdeme si váš zámer a povieme vám, ako by mohla spolupráca vyzerať.'],
     ['q' => 'Je cena z kalkulačky záväzná?', 'a' => 'Nie, ide o orientačný odhad ceny našej služby (riadenia), nie ceny samotnej stavby. Presnú ponuku pripravíme po konzultácii podľa rozsahu projektu.'],
-    ['q' => 'Pôsobíte aj mimo Žilinského kraja?', 'a' => 'Realizáciu priamo na stavbe robíme v Žilinskom kraji. Riadenie a koordináciu výstavby vieme zabezpečiť v širšom regióne.'],
+    ['q' => 'Pôsobíte aj v mojom meste?', 'a' => 'Pôsobíme po celom Slovensku. Realizáciu priamo na stavbe aj riadenie a koordináciu výstavby vieme dohodnúť v ktoromkoľvek kraji.'],
     ['q' => 'Môžem využiť vlastných dodávateľov?', 'a' => 'Áno. Ak už máte vlastných remeselníkov, zosúladíme ich práce a postaráme sa o harmonogram a prehľad nákladov.'],
 ];
 
 // Ďalšie otázky – odpovedajú na to, čo stavebníci reálne hľadajú (Google, AI asistenti). Na koniec zoznamu, aby sa nezmenilo poradie v Cenníku.
 $FAQ[] = ['q' => 'Koľko stojí riadenie stavby rodinného domu?', 'a' => 'Cena našej služby riadenia závisí od rozsahu a typu projektu. Koordinácia a príprava začína od 490 €, orientačný odhad si viete spočítať v online kalkulačke v Cenníku. Ide o cenu služby riadenia, nie o cenu samotnej stavby – presnú ponuku pripravíme po nezáväznej konzultácii.'];
 $FAQ[] = ['q' => 'Čo je koordinácia stavby a prečo sa oplatí?', 'a' => 'Koordinácia stavby znamená, že jeden partner drží v rukách plán, dodávateľov, nadväznosť prác a rozpočtový prehľad. Stavebník tak nemusí sám riešiť desiatky telefonátov s remeselníkmi, znižuje sa riziko prestojov a prekvapení v rozpočte.'];
-$FAQ[] = ['q' => 'Pôsobíte v Martine, Žiline a okolí?', 'a' => 'Áno. Sídlime v Martine a realizáciu priamo na stavbe zabezpečujeme v Žilinskom kraji – napríklad v Martine, Žiline, Vrútkach, Ružomberku, Liptovskom Mikuláši, Dolnom Kubíne alebo Čadci. Riadenie a koordináciu výstavby vieme dohodnúť aj mimo kraja.'];
+$FAQ[] = ['q' => 'Pôsobíte na celom Slovensku?', 'a' => 'Áno. Riadenie a koordináciu výstavby aj realizáciu priamo na stavbe vieme zabezpečiť po celom Slovensku – napríklad v Bratislave, Trnave, Nitre, Trenčíne, Banskej Bystrici, Prešove či Košiciach.'];
 $FAQ[] = ['q' => 'Ako vybrať dodávateľa stavby domu?', 'a' => 'Pýtajte si viac ponúk a porovnávajte ich podľa rozsahu prác, nielen podľa ceny. V zmluve má byť jasný rozsah, termíny, platobný kalendár viazaný na hotové etapy a zodpovednosť za vady. S výberom a koordináciou dodávateľov vám vieme pomôcť.'];
 $FAQ[] = ['q' => 'Dá sa riadenie zapojiť aj do už rozbehnutej stavby?', 'a' => 'Často áno – záleží na štádiu stavby. Najprv si prejdeme aktuálny stav, harmonogram a rozpočet a dohodneme, čo má zmysel prebrať. Úvodný call je nezáväzný a za 0 €.'];
 $QUIZ = [

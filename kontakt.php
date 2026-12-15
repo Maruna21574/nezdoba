@@ -4,8 +4,8 @@ require_once __DIR__ . '/inc/contact_handler.php';
 handle_contact_post($CONTACT, $CALC);
 
 $bodyClass = 'page-kontakt';
-$pageTitle = t('kontakt.meta.title', 'Kontakt – nezáväzná konzultácia o stavbe | NEZDOBA Martin');
-$pageDesc = t('kontakt.meta.desc', 'Nezáväzná konzultácia za 0 €. Napíšte nám o stavbe domu alebo rekonštrukcii v Martine, Žiline či Žilinskom kraji – ozveme sa do 1 pracovného dňa.');
+$pageTitle = t('kontakt.meta.title', 'Kontakt – nezáväzná konzultácia o stavbe | NEZDOBA');
+$pageDesc = t('kontakt.meta.desc', 'Nezáväzná konzultácia za 0 €. Napíšte nám o stavbe domu alebo rekonštrukcii kdekoľvek na Slovensku – ozveme sa do 1 pracovného dňa.');
 require __DIR__ . '/inc/header.php';
 require __DIR__ . '/inc/parts.php';
 page_hero(t('kontakt.hero.eyebrow', 'Kontakt'), t('kontakt.hero.title', 'Poďme sa porozprávať o vašej stavbe'), t('kontakt.hero.lead', 'Rezervujte si nezáväzný call. Úvodná konzultácia je za 0 €.'), timg('kontakt.hero.img', 'IMG_0407.jpeg'));
@@ -27,7 +27,7 @@ unset($_SESSION['flash']);
                 <?php if ($CONTACT['phone']): ?>
                     <li><?= icon('phone') ?><div><small>Telefón</small><a href="tel:<?= e(preg_replace('/\s+/', '', $CONTACT['phone'])) ?>"><?= e($CONTACT['phone']) ?></a></div></li>
                 <?php endif; ?>
-                <li><?= icon('pin') ?><div><small>Pôsobnosť</small><span><?= e(t('kontakt.info.region', 'Žilinský kraj, riadenie projektov aj v širšom regióne')) ?></span></div></li>
+                <li><?= icon('pin') ?><div><small>Pôsobnosť</small><span><?= e(t('kontakt.info.region', 'Celé Slovensko')) ?></span></div></li>
             </ul>
             <div class="contact-info__firm"><?= e($CONTACT['company']) ?><br>IČO: <?= e($CONTACT['ico']) ?></div>
             <h4><?= e(t('kontakt.next.title', 'Čo sa stane po odoslaní?')) ?></h4>

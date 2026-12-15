@@ -7,14 +7,14 @@
 /** Mestá a oblasti, v ktorých firma pôsobí (zobrazuje sa na webe, v JSON-LD aj v llms.txt). Upraviteľné v admine (texty → úvod → oblasti). */
 function seo_areas(): array
 {
-    return array_values(array_filter(array_map('trim', explode('|', t('index.areas.list', 'Martin|Žilina|Vrútky|Turčianske Teplice|Ružomberok|Liptovský Mikuláš|Dolný Kubín|Námestovo|Tvrdošín|Čadca|Kysucké Nové Mesto|Považská Bystrica|Bytča|Rajec')))));
+    return array_values(array_filter(array_map('trim', explode('|', t('index.areas.list', 'Bratislava|Trnava|Nitra|Trenčín|Banská Bystrica|Prešov|Košice')))));
 }
 
 /** Hlavné témy, pre ktoré chceme byť nájditeľní. */
 function seo_topics(): array
 {
     return ['riadenie výstavby', 'koordinácia stavebných prác', 'výstavba rodinných domov', 'rekonštrukcie', 'zámková dlažba a spevnené plochy',
-        'základové dosky', 'hrubá stavba', 'harmonogram stavby', 'rozpočet stavby', 'organizácia dodávateľov', 'záhradné objekty', 'riadenie stavby Martin', 'riadenie stavby Žilina'];
+        'základové dosky', 'hrubá stavba', 'harmonogram stavby', 'rozpočet stavby', 'organizácia dodávateľov', 'záhradné objekty', 'riadenie stavby Slovensko'];
 }
 
 function seo_breadcrumbs(string $canonical): array
@@ -38,7 +38,7 @@ function seo_graph(string $canonical, string $title, string $desc, array $contac
     $orgId = SITE_URL . '/#organization';
     $logo = ['@type' => 'ImageObject', '@id' => SITE_URL . '/#logo', 'url' => $logoUrl, 'contentUrl' => $logoUrl, 'caption' => 'NEZDOBA – Riadená výstavba'];
 
-    $address = ['@type' => 'PostalAddress', 'addressLocality' => $contact['city'], 'addressRegion' => $contact['region'], 'addressCountry' => 'SK'];
+    $address = ['@type' => 'PostalAddress', 'addressLocality' => $contact['city'], 'addressCountry' => 'SK'];
     if (!empty($contact['street'])) $address['streetAddress'] = $contact['street'];
     if (!empty($contact['zip'])) $address['postalCode'] = $contact['zip'];
 
@@ -54,12 +54,12 @@ function seo_graph(string $canonical, string $title, string $desc, array $contac
         '@type' => ['GeneralContractor', 'LocalBusiness'], '@id' => $orgId,
         'name' => 'NEZDOBA – Riadená výstavba', 'alternateName' => ['NEZDOBA', 'Nezdoba riadená výstavba'],
         'legalName' => $contact['company'], 'url' => SITE_URL . '/', 'logo' => ['@id' => SITE_URL . '/#logo'], 'image' => $ogUrl,
-        'description' => 'Riadená výstavba, koordinácia stavebných prác a organizácia realizácie. Pomáhame stavebníkom riadiť dodávateľov, harmonogram a rozpočet – v Martine, Žiline a v celom Žilinskom kraji.',
+        'description' => 'Riadená výstavba, koordinácia stavebných prác a organizácia realizácie. Pomáhame stavebníkom riadiť dodávateľov, harmonogram a rozpočet – po celom Slovensku.',
         'slogan' => 'Od predstavy až po realizáciu',
         'email' => $contact['email'], 'taxID' => $contact['ico'], 'address' => $address,
         'geo' => ['@type' => 'GeoCoordinates', 'latitude' => 49.0665, 'longitude' => 18.9214],
         'areaServed' => array_merge(
-            [['@type' => 'AdministrativeArea', 'name' => 'Žilinský kraj'], ['@type' => 'Country', 'name' => 'Slovensko']],
+            [['@type' => 'Country', 'name' => 'Slovensko']],
             array_map(fn($c) => ['@type' => 'City', 'name' => $c], seo_areas())
         ),
         'knowsAbout' => seo_topics(), 'knowsLanguage' => 'sk',

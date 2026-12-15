@@ -59,7 +59,7 @@ function list_schemas(): array
                 'n'     => ['type' => 'autonum'],
                 'slug'  => ['type' => 'slug', 'from' => 'title'],
                 'title' => ['type' => 'text', 'label' => 'Názov služby', 'req' => true, 'max' => 60],
-                'reach' => ['type' => 'text', 'label' => 'Dosah (napr. Žilinský kraj)', 'max' => 80],
+                'reach' => ['type' => 'text', 'label' => 'Dosah (napr. Celé Slovensko)', 'max' => 80],
                 'lead'  => ['type' => 'text', 'label' => 'Podnadpis', 'req' => true, 'max' => 140],
                 'text'  => ['type' => 'textarea', 'label' => 'Úvodný text', 'rows' => 3, 'max' => 600],
                 'items' => ['type' => 'lines', 'label' => 'Čo služba zahŕňa', 'hint' => 'Každá položka na nový riadok', 'rows' => 6],
@@ -95,7 +95,7 @@ function list_schemas(): array
             'desc' => 'Ukážkové recenzie nahraďte skutočnými a pri nich vypnite „Ukážkový text“ – inak sa na webe pri recenzii zobrazuje štítok „ukážkový text“.',
             'fields' => [
                 'name'    => ['type' => 'text', 'label' => 'Meno klienta', 'req' => true, 'max' => 80],
-                'project' => ['type' => 'text', 'label' => 'Projekt (napr. Rodinný dom, Žilinský kraj)', 'max' => 100],
+                'project' => ['type' => 'text', 'label' => 'Projekt (napr. Rodinný dom)', 'max' => 100],
                 'stars'   => ['type' => 'number', 'label' => 'Hviezdičky (1–5)', 'min' => 1, 'max' => 5, 'step' => 1, 'def' => 5],
                 'demo'    => ['type' => 'bool', 'label' => 'Ukážkový text (zobrazí štítok „ukážkový text“)'],
                 'text'    => ['type' => 'textarea', 'label' => 'Recenzia', 'rows' => 4, 'req' => true, 'max' => 800],

@@ -28,7 +28,7 @@ $others = array_values(array_filter($ARTICLES, fn($a) => $a['slug'] !== $article
 <script type="application/ld+json"><?= seo_json([
     '@context' => 'https://schema.org', '@type' => 'Article',
     'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonical],
-    'headline' => $article['title'], 'description' => $article['excerpt'], 'keywords' => $article['tag'] . ', riadenie výstavby, stavba domu, Žilinský kraj',
+    'headline' => $article['title'], 'description' => $article['excerpt'], 'keywords' => $article['tag'] . ', riadenie výstavby, stavba domu, Slovensko',
     'datePublished' => $article['date'], 'dateModified' => $article['date'], 'inLanguage' => 'sk-SK',
     'image' => SITE_URL . '/assets/img/' . $article['img'],
     'author' => ['@id' => SITE_URL . '/#organization'], 'publisher' => ['@id' => SITE_URL . '/#organization'],

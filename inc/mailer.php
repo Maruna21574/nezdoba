@@ -256,7 +256,7 @@ function mail_layout(string $title, string $contentHtml, string $preheader = '',
         . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden">'
         . '<tr><td style="background:#202629;padding:18px 32px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>'
         . '<td style="padding-right:14px"><a href="' . e(SITE_URL) . '/"><img src="' . e(SITE_URL . '/' . ltrim(slot('logo', 'assets/img/nezdoba-logo.png'), '/')) . '" alt="NEZDOBA" height="52" style="display:block;height:52px;width:auto;border:0;border-radius:8px;background:#ffffff"></a></td>'
-        . '<td style="font-size:13px;color:#aeb8bb">' . e(t('mail.common.tagline', 'Riadená výstavba · Martin a Žilinský kraj')) . '</td></tr></table></td></tr>'
+        . '<td style="font-size:13px;color:#aeb8bb">' . e(t('mail.common.tagline', 'Riadená výstavba · po celom Slovensku')) . '</td></tr></table></td></tr>'
         . '<tr><td style="height:4px;background:#ef6b35;line-height:4px;font-size:0">&nbsp;</td></tr>'
         . '<tr><td style="padding:32px 32px 14px"><h1 style="margin:0 0 18px;font-size:24px;line-height:1.3;color:#202629">' . e($title) . '</h1>' . $contentHtml . '</td></tr>'
         . '<tr><td style="padding:6px 32px 28px;font-size:13px;line-height:1.55;color:#667075;border-top:1px solid #eceeec">'
@@ -357,7 +357,7 @@ function mail_test(string $to): ?string
 function mail_preview(string $which): never
 {
     $GLOBALS['__mail_capture'] = null;
-    $d = ['name' => 'Ján Novák', 'email' => 'jan.novak@example.com', 'phone' => '+421 900 123 456', 'location' => 'Žilina', 'type' => 'Rodinný dom', 'term' => 'jar 2027', 'budget' => '180 000 €', 'message' => 'Dobrý deň, plánujeme stavbu rodinného domu a hľadáme niekoho, kto by koordinoval dodávateľov.'];
+    $d = ['name' => 'Ján Novák', 'email' => 'jan.novak@example.com', 'phone' => '+421 900 123 456', 'location' => 'Nitra', 'type' => 'Rodinný dom', 'term' => 'jar 2027', 'budget' => '180 000 €', 'message' => 'Dobrý deň, plánujeme stavbu rodinného domu a hľadáme niekoho, kto by koordinoval dodávateľov.'];
     $calc = ['from' => 790, 'to' => 1190, 'type' => 'Rodinný dom', 'area' => 140, 'urgency' => 'Štandardný termín', 'services' => ['Harmonogram a plán etáp', 'Rozpočtový prehľad a kontrola']];
     $c = mail_settings();
     $orig = $c['customer_mails'];

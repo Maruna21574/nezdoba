@@ -2,8 +2,8 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/data.php';
 require_once __DIR__ . '/seo.php';
-$pageTitle = $pageTitle ?? t('global.meta.title', 'Riadenie výstavby a stavieb – Martin, Žilina | NEZDOBA');
-$pageDesc  = $pageDesc ?? t('global.meta.desc', 'Riadenie výstavby rodinných domov v Martine, Žiline a Žilinskom kraji: koordinácia dodávateľov, harmonogram, rozpočet a kontrola stavby. Konzultácia 0 €.');
+$pageTitle = $pageTitle ?? t('global.meta.title', 'Riadenie výstavby a stavieb – celé Slovensko | NEZDOBA');
+$pageDesc  = $pageDesc ?? t('global.meta.desc', 'Riadenie výstavby rodinných domov po celom Slovensku: koordinácia dodávateľov, harmonogram, rozpočet a kontrola stavby. Konzultácia 0 €.');
 $activePage = $activePage ?? basename($_SERVER['SCRIPT_NAME']);
 $ogUrl = SITE_URL . '/' . ltrim(slot('og-image', 'assets/img/og-image.jpg'), '/'); // jednotný značkový obrázok pre zdieľanie (1200x630)
 $logoPath = slot('logo', 'assets/img/nezdoba-logo.png');
@@ -21,10 +21,7 @@ $robots = $robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, ma
     <link rel="canonical" href="<?= e($canonical) ?>">
     <meta name="robots" content="<?= e($robots) ?>">
     <meta name="author" content="NEZDOBA">
-    <meta name="geo.region" content="SK-ZA">
-    <meta name="geo.placename" content="<?= e($CONTACT['city']) ?>">
-    <meta name="geo.position" content="49.0665;18.9214">
-    <meta name="ICBM" content="49.0665, 18.9214">
+    <meta name="geo.country" content="SK">
     <link rel="alternate" hreflang="sk" href="<?= e($canonical) ?>">
     <link rel="alternate" hreflang="x-default" href="<?= e($canonical) ?>">
     <link rel="alternate" type="text/plain" href="<?= e(SITE_URL) ?>/llms.txt" title="Zhrnutie webu pre AI asistentov">

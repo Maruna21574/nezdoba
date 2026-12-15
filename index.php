@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/inc/config.php';
-$pageTitle = t('index.meta.title', 'Riadenie výstavby a stavieb – Martin, Žilina | NEZDOBA');
+$pageTitle = t('index.meta.title', 'Riadenie výstavby a stavieb – celé Slovensko | NEZDOBA');
 $bodyClass = 'home';
 require __DIR__ . '/inc/header.php';
 require __DIR__ . '/inc/parts.php';
@@ -14,7 +14,7 @@ require __DIR__ . '/inc/parts.php';
     <div class="hero__overlay"></div>
     <div class="container hero__inner">
         <div class="hero__copy">
-            <span class="eyebrow eyebrow--light hero__eyebrow"><?= e(t('index.hero.eyebrow', 'Riadená výstavba · Martin a Žilinský kraj')) ?></span>
+            <span class="eyebrow eyebrow--light hero__eyebrow"><?= e(t('index.hero.eyebrow', 'Riadená výstavba · po celom Slovensku')) ?></span>
             <h1><span class="ln"><span><?= th('index.hero.l1', 'Od predstavy') ?></span></span> <span class="ln"><span><?= th('index.hero.l2', 'až po *realizáciu.*') ?></span></span></h1>
             <?php $rot = t('index.hero.rotate', 'rodinné domy|rekonštrukcie|exteriéry a dlažby|záhradné objekty|celé stavby'); ?>
             <p class="hero__rotate"><?= e(t('index.hero.rotate_label', 'Riadime')) ?> <b data-rotate="<?= e($rot) ?>"><?= e(explode('|', $rot)[0]) ?></b></p>
@@ -224,11 +224,11 @@ require __DIR__ . '/inc/parts.php';
 <!-- OBLASTI PÔSOBENIA -->
 <section class="section" id="oblasti">
     <div class="container container--narrow">
-        <?php section_head(t('index.areas.eyebrow', 'Kde pôsobíme'), t('index.areas.title', 'Riadenie stavieb v Martine, Žiline a v celom Žilinskom kraji'), t('index.areas.lead', 'Staviate rodinný dom, robíte rekonštrukciu alebo exteriér so zámkovou dlažbou? Realizáciu priamo na stavbe zabezpečujeme v Žilinskom kraji, riadenie a koordináciu výstavby vieme zabezpečiť aj širšie.'), true); ?>
+        <?php section_head(t('index.areas.eyebrow', 'Kde pôsobíme'), t('index.areas.title', 'Riadenie stavieb po celom Slovensku'), t('index.areas.lead', 'Staviate rodinný dom, robíte rekonštrukciu alebo exteriér so zámkovou dlažbou? Realizáciu aj riadenie a koordináciu výstavby zabezpečujeme v ktoromkoľvek kraji Slovenska.'), true); ?>
         <ul class="areas reveal">
             <?php foreach (seo_areas() as $city): ?><li><?= icon('pin') ?><?= e($city) ?></li><?php endforeach; ?>
         </ul>
-        <p class="areas__note reveal"><?= e(t('index.areas.note', 'Staviate v inom meste alebo obci? Ozvite sa – riadenie výstavby vieme dohodnúť aj mimo Žilinského kraja.')) ?> <a href="kontakt.php#formular"><?= e(t('index.areas.link', 'Napísať nám')) ?></a></p>
+        <p class="areas__note reveal"><?= e(t('index.areas.note', 'Staviate v inom meste alebo obci? Ozvite sa – riadenie výstavby vieme dohodnúť kdekoľvek na Slovensku.')) ?> <a href="kontakt.php#formular"><?= e(t('index.areas.link', 'Napísať nám')) ?></a></p>
     </div>
 </section>
 

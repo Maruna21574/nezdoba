@@ -13,7 +13,7 @@ $u = fn($p) => SITE_URL . '/' . $p;
 echo "# NEZDOBA – Riadená výstavba\n\n";
 echo "> NEZDOBA (prevádzkovateľ {$CONTACT['company']}, {$CONTACT['city']}, Slovensko) riadi výstavbu rodinných domov, rekonštrukcií, exteriérov a záhradných objektov. "
    . "Stavebníkom zabezpečuje koordináciu dodávateľov, harmonogram, rozpočtový prehľad a kontrolu priebehu stavby – od plánu po odovzdanie. "
-   . "Realizácia priamo na stavbe: Žilinský kraj (Martin, Žilina a okolie). Riadenie a koordinácia výstavby: aj v širšom regióne.\n\n";
+   . "Pôsobnosť: celé Slovensko – realizácia priamo na stavbe aj riadenie a koordinácia výstavby.\n\n";
 
 echo "## Pre koho a s čím pomáhame\n";
 echo "- Stavebníci, ktorí chcú stavať dom bez chaosu: jeden zodpovedný partner namiesto desiatok telefonátov s remeselníkmi.\n";

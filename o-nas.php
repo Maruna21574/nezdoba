@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/inc/config.php';
-$pageTitle = t('o-nas.meta.title', 'O nás – viac než 10 rokov na stavbách, Martin | NEZDOBA');
-$pageDesc = t('o-nas.meta.desc', 'NEZDOBA z Martina stojí na viac než 10 rokoch skúseností z reálnych stavieb. Zistite, ako pracujeme a prečo vám riadená výstavba ušetrí čas aj nervy.');
+$pageTitle = t('o-nas.meta.title', 'O nás – viac než 10 rokov na stavbách | NEZDOBA');
+$pageDesc = t('o-nas.meta.desc', 'NEZDOBA stojí na viac než 10 rokoch skúseností z reálnych stavieb. Zistite, ako pracujeme a prečo vám riadená výstavba ušetrí čas aj nervy.');
 $pageImage = 'portrait-founder.jpg';
 require __DIR__ . '/inc/header.php';
 require __DIR__ . '/inc/parts.php';

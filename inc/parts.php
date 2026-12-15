@@ -109,7 +109,7 @@ function render_contact_form(bool $compact = false, array $extra = []): void
                 <input type="email" name="email" value="<?= $v('email') ?>" required autocomplete="email"><?= $err('email') ?></label>
             <?php if (!$compact): ?>
                 <label class="field">Lokalita stavby
-                    <input type="text" name="location" value="<?= $v('location') ?>" placeholder="napr. Žilina"></label>
+                    <input type="text" name="location" value="<?= $v('location') ?>" placeholder="napr. Nitra"></label>
                 <label class="field">Typ projektu
                     <select name="type">
                         <?php foreach (['' => 'Vyberte…', 'Rodinný dom' => 'Rodinný dom', 'Rekonštrukcia' => 'Rekonštrukcia', 'Exteriér / spevnené plochy' => 'Exteriér / spevnené plochy', 'Záhradný objekt' => 'Záhradný objekt', 'Iný projekt' => 'Iný projekt'] as $val => $lab): ?>
@@ -263,7 +263,7 @@ function render_firm(array $c, string $href = 'kontakt.php#formular', string $la
             <div class="firm__fact"><?= icon('user') ?><small>Spoločnosť</small><strong><?= e($c['company']) ?></strong></div>
             <div class="firm__fact"><?= icon('check') ?><small>IČO</small><strong><?= e($c['ico']) ?></strong></div>
             <div class="firm__fact"><?= icon('pin') ?><small>Sídlo</small><strong><?= e($c['city']) ?>, Slovensko</strong></div>
-            <div class="firm__fact"><?= icon('pin') ?><small>Pôsobnosť</small><strong><?= e(t('global.firm.scope', 'Žilinský kraj a širší región')) ?></strong></div>
+            <div class="firm__fact"><?= icon('pin') ?><small>Pôsobnosť</small><strong><?= e(t('global.firm.scope', 'Celé Slovensko')) ?></strong></div>
             <div class="firm__fact firm__fact--wide"><?= icon('mail') ?><small>E-mail</small><strong><a href="mailto:<?= e($c['email']) ?>"><?= e($c['email']) ?></a></strong></div>
         </div>
     </div>

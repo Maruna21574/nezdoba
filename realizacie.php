@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/inc/config.php';
 $pageTitle = t('realizacie.meta.title', 'Realizácie: rodinné domy, základy, zámková dlažba | NEZDOBA');
-$pageDesc = t('realizacie.meta.desc', 'Skutočné stavby v Žilinskom kraji: rodinné domy, základové dosky, hrubá stavba, zámková dlažba, exteriéry. Fotogaléria a videá z priebehu prác.');
+$pageDesc = t('realizacie.meta.desc', 'Skutočné stavby: rodinné domy, základové dosky, hrubá stavba, zámková dlažba, exteriéry. Fotogaléria a videá z priebehu prác.');
 $pageImage = 'IMG_9509.jpeg';
 require __DIR__ . '/inc/header.php';
 require __DIR__ . '/inc/parts.php';
